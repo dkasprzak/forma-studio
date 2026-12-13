@@ -3,17 +3,26 @@ import { ProjectCaption } from '@/components/projects/project-caption';
 import { Photograph } from '@/components/ui/photograph';
 import { getFeaturedProjects } from '@/data/projects';
 
-const hoverScale =
-  'transition-transform duration-700 ease-forma group-hover:scale-[1.025]';
-
 /**
- * Four projects, four different frames. The layout is written out by hand
- * because every project gets its own proportions and its own caption position.
+ * A 3:2 frame on eight columns is as tall as a 3:4 frame on four, so a narrow
+ * and a wide photograph fill a whole row. The second row mirrors the first.
+ * The wide frame sets the height; the narrow one stretches over the gutter.
  */
-export function SelectedProjects() {
-  const [slope, forest, apartment, trees] = getFeaturedProjects();
-  if (!slope || !forest || !apartment || !trees) return null;
+const narrow = {
+  upright: true,
+  span: 'md:col-span-2 lg:col-span-4',
+  ratio: 'aspect-[4/5] md:aspect-auto md:h-full',
+  sizes: '(max-width: 767px) 92vw, 31vw',
+};
+const wide = {
+  upright: false,
+  span: 'md:col-span-4 lg:col-span-8',
+  ratio: 'aspect-[3/2]',
+  sizes: '(max-width: 767px) 92vw, 62vw',
+};
+const frames = [narrow, wide, wide, narrow];
 
+export function SelectedProjects() {
   return (
     <section aria-labelledby="selected-title" className="section-gap">
       <div className="shell">
@@ -21,69 +30,33 @@ export function SelectedProjects() {
           Wybrane projekty
         </h2>
 
-        <Link
-          href={`/projekty/${slope.slug}`}
-          className="group grid-forma items-end gap-y-5"
-        >
-          <span className="photo-reveal col-span-full lg:col-span-9">
-            <Photograph
-              photo={slope.gallery[0] ?? slope.cover}
-              sizes="(max-width: 1023px) 92vw, 70vw"
-              className={hoverScale}
-            />
-          </span>
-          <ProjectCaption
-            project={slope}
-            className="col-span-full lg:col-span-3"
-          />
-        </Link>
-      </div>
+        <ul className="grid-forma">
+          {getFeaturedProjects().map((project, index) => {
+            const frame = frames[index % frames.length] ?? wide;
+            return (
+              <li
+                key={project.slug}
+                className={`col-span-full row-span-2 mb-14 grid grid-rows-subgrid lg:mb-20 ${frame.span}`}
+              >
+                <Link
+                  href={`/projekty/${project.slug}`}
+                  className="group row-span-2 grid grid-rows-subgrid"
+                >
+                  <span className="photo-reveal block">
+                    <Photograph
+                      photo={frame.upright ? project.companion : project.cover}
+                      ratio={frame.ratio}
+                      sizes={frame.sizes}
+                      className="transition-transform duration-700 ease-forma group-hover:scale-[1.025]"
+                    />
+                  </span>
+                  <ProjectCaption project={project} className="mt-5" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-      <Link
-        href={`/projekty/${forest.slug}`}
-        className="group mt-20 ml-[clamp(1.25rem,4.5vw,5.5rem)] block md:ml-[24vw] lg:mt-40 lg:ml-[34vw]"
-      >
-        <span className="photo-reveal block">
-          <Photograph
-            photo={forest.cover}
-            sizes="(max-width: 767px) 95vw, (max-width: 1023px) 76vw, 66vw"
-            className={hoverScale}
-          />
-        </span>
-        <ProjectCaption project={forest} className="mt-5" />
-      </Link>
-
-      <div className="shell mt-20 grid-forma items-start gap-y-20 lg:mt-32">
-        <Link
-          href={`/projekty/${apartment.slug}`}
-          className="group col-span-3 lg:col-span-4"
-        >
-          <span className="photo-reveal block">
-            <Photograph
-              photo={apartment.companion}
-              sizes="(max-width: 767px) 70vw, (max-width: 1023px) 46vw, 31vw"
-              className={hoverScale}
-            />
-          </span>
-          <ProjectCaption project={apartment} className="mt-5" />
-        </Link>
-        <Link
-          href={`/projekty/${trees.slug}`}
-          className="group col-span-full md:col-span-3 md:mt-40 lg:col-span-6 lg:col-start-7 lg:mt-56"
-        >
-          <span className="photo-reveal block">
-            <Photograph
-              photo={trees.companion}
-              sizes="(max-width: 767px) 92vw, 48vw"
-              ratio="aspect-[4/5]"
-              className={hoverScale}
-            />
-          </span>
-          <ProjectCaption project={trees} className="mt-5" />
-        </Link>
-      </div>
-
-      <div className="shell mt-16 lg:mt-24">
         <Link
           href="/projekty"
           className="inline-block py-2 type-lead link-line"

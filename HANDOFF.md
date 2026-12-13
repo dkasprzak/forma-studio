@@ -1,20 +1,19 @@
 # Stan projektu
 
-Ostatnia aktualizacja: 13.12.2026, koniec etapu 1.
+Ostatnia aktualizacja: 13.12.2026, PK1 zaakceptowany.
 
 ## W skrócie
 
-Etap 1 (design system i strona główna) jest ukończony i czeka na akceptację w **PK1**. Etap 2 jest zaczęty: katalog i strony realizacji działają, pozostałych podstron nie ma.
+Etap 1 (design system i strona główna) jest ukończony, użytkownik zaakceptował **PK1** 13.12.2026. Etap 2 jest zaczęty: katalog i strony realizacji działają, pozostałych podstron nie ma.
 
 ## Następne zadanie
 
-**PK1:** jeśli użytkownik nie potwierdził jeszcze akceptacji strony głównej, zapytaj o nią. Polecenie kontynuowania prac oznacza akceptację. Zmień wtedy status PK1 na ✅.
+**Zadanie 2.1 i 2.2: wyrównanie siatki i kontrola wizualna.** Kod jest gotowy i sprawdzony funkcjonalnie, ale nikt nie obejrzał jeszcze tych stron:
 
-Potem **zadanie 2.1 i 2.2: kontrola wizualna**. Kod jest gotowy i sprawdzony funkcjonalnie, ale nikt nie obejrzał jeszcze tych stron:
-
-1. Uruchom serwer i zrób zrzuty `/projekty` oraz wszystkich sześciu `/projekty/[slug]` na 390 i 1440 px, potem na pozostałych szerokościach.
-2. Sprawdź szczególnie: przekroje SVG (dane w `src/data/projects.ts`, pole `drawing`, rysowane „na ślepo”), kadrowanie zdjęć otwierających, rytm galerii, czytelność nagłówka strony nad zdjęciem, układ przy jednym i trzech wynikach filtra.
-3. Popraw, oznacz ✅ i przejdź do 2.3 `/studio`.
+1. Usuń przesunięcia `lg:mt-*` z tablicy `frames` w `src/components/projects/project-grid.tsx` (P10). Wzór: pary 4 + 8 kolumn i podsiatka z `selected-projects.tsx`. Układ musi działać także po przefiltrowaniu, przy nieparzystej liczbie projektów.
+2. Uruchom serwer i zrób zrzuty `/projekty` oraz wszystkich sześciu `/projekty/[slug]` na 390 i 1440 px, potem na pozostałych szerokościach.
+3. Sprawdź szczególnie: przekroje SVG (dane w `src/data/projects.ts`, pole `drawing`, rysowane „na ślepo”), kadrowanie zdjęć otwierających, rytm galerii, czytelność nagłówka strony nad zdjęciem, układ przy jednym i trzech wynikach filtra.
+4. Popraw, oznacz ✅ i przejdź do 2.3 `/studio`.
 
 ## Ukończone
 
@@ -25,7 +24,7 @@ Potem **zadanie 2.1 i 2.2: kontrola wizualna**. Kod jest gotowy i sprawdzony fun
 
 ## W toku
 
-- **2.1, 2.2:** działają, brak kontroli wizualnej.
+- **2.1, 2.2:** działają, brak kontroli wizualnej. Siatka `/projekty` do wyrównania (P10).
 - **2.9:** `pageMetadata()` i `public/og.jpg` gotowe, brak `sitemap.ts` i `robots.ts`.
 - **5.4:** `.env.example` gotowy, brak README.
 
@@ -37,6 +36,7 @@ Potem **zadanie 2.1 i 2.2: kontrola wizualna**. Kod jest gotowy i sprawdzony fun
 
 - **Kierunek A, Swiss Editorial**, z motywem linii terenu. Uzasadnienie w `PROJECT_PLAN.md`.
 - **Chłodne tło `#EDEFEB`** zamiast kremowego z briefu. Jeden krój: Kurier (licencja GUST w `src/fonts`, pliki przemianowane na `forma-kurier-*` po konwersji do WOFF2).
+- **Bez rozjechanych układów.** Użytkownika nie przekonują przesunięcia i schodki. Zasada wyrównania jest w `DESIGN_SYSTEM.md`, sekcja „Siatka i odstępy”. Siatka `/projekty` jeszcze jej nie spełnia (P10).
 - **Hero ma dwa kadry.** Na telefonie jest osobny plik pionowy z wyższym niebem (`hero-photo.tsx`), na większych ekranach zdjęcie jest powiększone o 10%, żeby drzewa nie wchodziły pod menu.
 - **Zdjęcia:** Higgsfield `gpt_image_2`. Użytkownik zgodził się na 16 kredytów, wydano 14,5.
 - **TypeScript 5 i ESLint 9**, nie najnowsze, ze względu na `eslint-config-next`.
@@ -54,19 +54,20 @@ Potem **zadanie 2.1 i 2.2: kontrola wizualna**. Kod jest gotowy i sprawdzony fun
 
 ## Wyniki testów (13.12.2026)
 
-| Sprawdzenie                                      | Wynik                                                        |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| ESLint                                           | Przechodzi                                                   |
-| Typecheck                                        | Przechodzi                                                   |
-| Build produkcyjny                                | Przechodzi, 10 stron statycznych                             |
-| Strona główna na 6 szerokościach                 | Bez poziomego przewijania i błędów konsoli, zrzuty obejrzane |
-| Menu mobilne z klawiatury                        | Otwiera się, zamyka klawiszem Esc, focus wraca na przycisk   |
-| Oferta: akordeon i zmiana zdjęcia                | Działa                                                       |
-| Filtr projektów                                  | 5 filtrów działa, kategoria zapisuje się w adresie           |
-| Galeria na 6 stronach realizacji                 | Enter, strzałki i Esc działają, focus wraca na zdjęcie       |
-| Strony realizacji: 375, 768, 1024, 1440, 1920 px | Bez poziomego przewijania                                    |
-| Kontrasty palety                                 | Policzone, wszystkie pary tekstowe co najmniej 4,9:1         |
-| Testy automatyczne w repozytorium, Lighthouse    | Nie wykonano                                                 |
+| Sprawdzenie                                      | Wynik                                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------- |
+| ESLint                                           | Przechodzi                                                                      |
+| Typecheck                                        | Przechodzi                                                                      |
+| Build produkcyjny                                | Przechodzi, 10 stron statycznych                                                |
+| Strona główna na 6 szerokościach                 | Bez poziomego przewijania i błędów konsoli, zrzuty obejrzane                    |
+| Sekcje projektów i procesu po zmianie układu     | Krawędzie zdjęć zmierzone, 6 szerokości obejrzanych, bez przewijania w poziomie |
+| Menu mobilne z klawiatury                        | Otwiera się, zamyka klawiszem Esc, focus wraca na przycisk                      |
+| Oferta: akordeon i zmiana zdjęcia                | Działa                                                                          |
+| Filtr projektów                                  | 5 filtrów działa, kategoria zapisuje się w adresie                              |
+| Galeria na 6 stronach realizacji                 | Enter, strzałki i Esc działają, focus wraca na zdjęcie                          |
+| Strony realizacji: 375, 768, 1024, 1440, 1920 px | Bez poziomego przewijania                                                       |
+| Kontrasty palety                                 | Policzone, wszystkie pary tekstowe co najmniej 4,9:1                            |
+| Testy automatyczne w repozytorium, Lighthouse    | Nie wykonano                                                                    |
 
 Sprawdzenia w przeglądarce zrobiły jednorazowe skrypty. Trzeba je odtworzyć jako testy w zadaniu 3.5.
 

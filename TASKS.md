@@ -8,7 +8,7 @@ Nadrzędna specyfikacja: `PROJECT_SPEC.md` (numery w kolumnie „Spec.” odsył
 
 | Punkt | Warunek                                 | Status |
 | ----- | --------------------------------------- | ------ |
-| PK1   | Design system i strona główna           | ⏸      |
+| PK1   | Design system i strona główna           | ✅     |
 | PK2   | Wszystkie podstrony                     | ⬜     |
 | PK3   | Formularz konsultacji i asystent AI     | ⬜     |
 | PK4   | Audyt wizualny i dwie iteracje poprawek | ⬜     |
@@ -17,20 +17,21 @@ Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono,
 
 ## Etap 1. Fundament i strona główna → PK1
 
-| ID   | Zadanie                                                  | Spec.  | Zależy od | Skill / narzędzie        | Kryterium akceptacji                                      | Status |
-| ---- | -------------------------------------------------------- | ------ | --------- | ------------------------ | --------------------------------------------------------- | ------ |
-| 1.1  | Analiza katalogu i skilli                                | 2, 4   | –         | –                        | Znane dostępne narzędzia i braki                          | ✅     |
-| 1.2  | Trzy kierunki, wybór, `PROJECT_PLAN.md`                  | 4, 5   | 1.1       | Frontend Design          | Wybór uzasadniony                                         | ✅     |
-| 1.3  | `DESIGN_SYSTEM.md` i tokeny w `globals.css`              | 6, 7   | 1.2       | UI UX Pro Max            | Kolor, typografia, siatka, stany i ruch opisane i użyte   | ✅     |
-| 1.4  | `BRAND_VOICE.md`                                         | 8      | 1.2       | Miodkuj (zasady)         | Ton, terminologia, CTA, zwroty zakazane                   | ✅     |
-| 1.5  | Fotografie: 28 kadrów, WebP                              | 14     | 1.2       | Higgsfield `gpt_image_2` | Każda realizacja ma spójny zestaw                         | ✅     |
-| 1.6  | `IMAGE_BRIEFS.md`                                        | 4, 14  | 1.5       | –                        | Plik, proporcje, światło, materiały, prompt każdego kadru | ✅     |
-| 1.7  | Konfiguracja: Next.js, TS strict, Tailwind, ESLint, pnpm | 9      | 1.1       | Context7                 | `typecheck` przechodzi                                    | ✅     |
-| 1.8  | Krój Kurier, logotyp FORMA                               | 6      | 1.3       | –                        | Polskie znaki, licencja w repozytorium                    | ✅     |
-| 1.9  | Dane: realizacje, usługi, etapy                          | 12, 20 | 1.4       | –                        | Typowane, oddzielone od widoków                           | ✅     |
-| 1.10 | Nagłówek, menu mobilne, stopka                           | 11     | 1.3, 1.8  | Frontend Design          | Klawiatura działa, oznaczenie projektu koncepcyjnego      | ✅     |
-| 1.11 | Strona główna: 7 sekcji                                  | 11     | 1.9, 1.10 | Frontend Design          | Komplet sekcji, układy się nie powtarzają                 | ✅     |
-| 1.12 | Kontrola strony głównej na 6 szerokościach               | 18, 21 | 1.11      | Playwright               | Brak poziomego przewijania, zrzuty obejrzane              | ✅     |
+| ID   | Zadanie                                                      | Spec.  | Zależy od | Skill / narzędzie        | Kryterium akceptacji                                      | Status |
+| ---- | ------------------------------------------------------------ | ------ | --------- | ------------------------ | --------------------------------------------------------- | ------ |
+| 1.1  | Analiza katalogu i skilli                                    | 2, 4   | –         | –                        | Znane dostępne narzędzia i braki                          | ✅     |
+| 1.2  | Trzy kierunki, wybór, `PROJECT_PLAN.md`                      | 4, 5   | 1.1       | Frontend Design          | Wybór uzasadniony                                         | ✅     |
+| 1.3  | `DESIGN_SYSTEM.md` i tokeny w `globals.css`                  | 6, 7   | 1.2       | UI UX Pro Max            | Kolor, typografia, siatka, stany i ruch opisane i użyte   | ✅     |
+| 1.4  | `BRAND_VOICE.md`                                             | 8      | 1.2       | Miodkuj (zasady)         | Ton, terminologia, CTA, zwroty zakazane                   | ✅     |
+| 1.5  | Fotografie: 28 kadrów, WebP                                  | 14     | 1.2       | Higgsfield `gpt_image_2` | Każda realizacja ma spójny zestaw                         | ✅     |
+| 1.6  | `IMAGE_BRIEFS.md`                                            | 4, 14  | 1.5       | –                        | Plik, proporcje, światło, materiały, prompt każdego kadru | ✅     |
+| 1.7  | Konfiguracja: Next.js, TS strict, Tailwind, ESLint, pnpm     | 9      | 1.1       | Context7                 | `typecheck` przechodzi                                    | ✅     |
+| 1.8  | Krój Kurier, logotyp FORMA                                   | 6      | 1.3       | –                        | Polskie znaki, licencja w repozytorium                    | ✅     |
+| 1.9  | Dane: realizacje, usługi, etapy                              | 12, 20 | 1.4       | –                        | Typowane, oddzielone od widoków                           | ✅     |
+| 1.10 | Nagłówek, menu mobilne, stopka                               | 11     | 1.3, 1.8  | Frontend Design          | Klawiatura działa, oznaczenie projektu koncepcyjnego      | ✅     |
+| 1.11 | Strona główna: 7 sekcji                                      | 11     | 1.9, 1.10 | Frontend Design          | Komplet sekcji, układy się nie powtarzają                 | ✅     |
+| 1.12 | Kontrola strony głównej na 6 szerokościach                   | 18, 21 | 1.11      | Playwright               | Brak poziomego przewijania, zrzuty obejrzane              | ✅     |
+| 1.13 | Wyrównanie sekcji projektów i procesu po uwagach użytkownika | 11, 18 | 1.12      | Frontend Design          | Wspólne krawędzie na 6 szerokościach, zrzuty obejrzane    | ✅     |
 
 ## Etap 2. Podstrony → PK2
 
@@ -90,14 +91,15 @@ Zadania 2.1 i 2.2: filtr, galeria i brak poziomego przewijania sprawdzone w prze
 
 ## Wykryte problemy
 
-| Nr  | Problem                                                                                            | Stan                                        |
-| --- | -------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| P1  | Hero: korona drzewa pod pozycją „Kontakt”                                                          | Zamknięte, sprawdzone na zrzutach           |
-| P2  | Hero: linia terenu rysowała się jako przerywana                                                    | Zamknięte, sprawdzone na zrzutach           |
-| P3  | Hero na telefonie: nagłówek wchodził na drzewa                                                     | Zamknięte, sprawdzone na zrzutach           |
-| P4  | Przekrój: podpisy „Rezydencja” i „Pawilon” wchodziły w ciemny grunt                                | Zamknięte, sprawdzone na zrzutach           |
-| P5  | Katalog nie jest repozytorium Git, więc nie ma commitów                                            | Zamknięte, repozytorium założone 13.12.2026 |
-| P6  | Brak osobnego Playwright CLI                                                                       | Zastąpione przez `@playwright/test`         |
-| P7  | Zdjęcie hero wywoływało poziome przewijanie od 768 px                                              | Zamknięte, pomiar na 6 szerokościach        |
-| P8  | Na 375 px nagłówek hero wchodził na dom, na 1024 px podpisy przekroju na tekst                     | Zamknięte, sprawdzone na zrzutach           |
-| P9  | `/studio`, `/oferta`, `/proces`, `/kontakt`, `/konsultacja` i `/polityka-prywatnosci` zwracają 404 | Oczekiwane do końca etapu 2                 |
+| Nr  | Problem                                                                                                                             | Stan                                        |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| P1  | Hero: korona drzewa pod pozycją „Kontakt”                                                                                           | Zamknięte, sprawdzone na zrzutach           |
+| P2  | Hero: linia terenu rysowała się jako przerywana                                                                                     | Zamknięte, sprawdzone na zrzutach           |
+| P3  | Hero na telefonie: nagłówek wchodził na drzewa                                                                                      | Zamknięte, sprawdzone na zrzutach           |
+| P4  | Przekrój: podpisy „Rezydencja” i „Pawilon” wchodziły w ciemny grunt                                                                 | Zamknięte, sprawdzone na zrzutach           |
+| P5  | Katalog nie jest repozytorium Git, więc nie ma commitów                                                                             | Zamknięte, repozytorium założone 13.12.2026 |
+| P6  | Brak osobnego Playwright CLI                                                                                                        | Zastąpione przez `@playwright/test`         |
+| P7  | Zdjęcie hero wywoływało poziome przewijanie od 768 px                                                                               | Zamknięte, pomiar na 6 szerokościach        |
+| P8  | Na 375 px nagłówek hero wchodził na dom, na 1024 px podpisy przekroju na tekst                                                      | Zamknięte, sprawdzone na zrzutach           |
+| P10 | `/projekty`: siatka ma te same przesunięcia w pionie (`lg:mt-*` w `project-grid.tsx`), które użytkownik odrzucił na stronie głównej | Do poprawy w 2.1                            |
+| P9  | `/studio`, `/oferta`, `/proces`, `/kontakt`, `/konsultacja` i `/polityka-prywatnosci` zwracają 404                                  | Oczekiwane do końca etapu 2                 |

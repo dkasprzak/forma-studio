@@ -38,6 +38,7 @@ Zasady: zdania zaczynamy wielką literą, bez wersalików w etykietach. Nagłów
 - 12 kolumn od 1024 px, 6 od 768 px, 4 poniżej. Odstęp 24 px (16 px na telefonie).
 - Margines strony: `clamp(20px, 4.5vw, 88px)`. Szerokość treści do 1760 px, zdjęcia otwierające na pełną szerokość.
 - Skala odstępów: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192 px. Odstęp między sekcjami: `clamp(96px, 13vw, 208px)`.
+- Asymetria wynika z szerokości elementów, nie z przesunięć. Zdjęcia w rzędzie mają wspólną górę i dół, rząd wypełnia całą szerokość treści, a lista trzyma jedną lewą krawędź. Para 4 + 8 kolumn (3:4 i 3:2) daje równą wysokość. Na telefonie wszystkie zdjęcia mają tę samą szerokość.
 - Breakpointy: 640, 768, 1024, 1440, 1920 px. Widoki kontrolne: 375, 390, 768, 1024, 1440, 1920.
 
 ## Fotografie
