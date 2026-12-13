@@ -56,27 +56,26 @@ export const projects: readonly Project[] = [
       alt: 'Zadaszony taras obłożony modrzewiem, z ławką i widokiem na stok oraz góry.',
       caption: 'Taras wycięty w narożniku bryły',
     },
+    detail: {
+      ...PORTRAIT,
+      src: '/images/dom-na-zboczu/03-cokol.webp',
+      alt: 'Narożnik domu: deski modrzewiowe kończą się szczeliną nad betonowym cokołem.',
+      caption: 'Szczelina między deską a cokołem',
+    },
     gallery: [
       {
         ...LANDSCAPE,
         src: '/images/dom-na-zboczu/02-pokoj-dzienny.webp',
         alt: 'Pokój dzienny pod skośnym sufitem z desek, z długim oknem i betonową ławą.',
         caption: 'Okno na wysokości wzroku osoby siedzącej',
-        placement: 'wide-right',
-      },
-      {
-        ...PORTRAIT,
-        src: '/images/dom-na-zboczu/03-cokol.webp',
-        alt: 'Narożnik domu: deski modrzewiowe kończą się szczeliną nad betonowym cokołem.',
-        caption: 'Szczelina między deską a cokołem',
-        placement: 'narrow-left',
+        placement: 'half',
       },
       {
         ...LANDSCAPE,
         src: '/images/dom-na-zboczu/04-dach.webp',
         alt: 'Drewniany dach domu widziany z góry stoku, w dole dolina wypełniona mgłą.',
         caption: 'Od strony drogi dom kończy się na linii dachu',
-        placement: 'offset-right',
+        placement: 'half',
       },
     ],
     drawing: {
@@ -141,6 +140,12 @@ export const projects: readonly Project[] = [
       alt: 'Zadaszone przejście między kamienną ścianą a szkłem, przez otwór w dachu wyrasta sosna.',
       caption: 'Przejście między skrzydłami',
     },
+    detail: {
+      ...PORTRAIT,
+      src: '/images/rezydencja-w-lesie/04-kamien.webp',
+      alt: 'Cień gałęzi na łupanym piaskowcu pod betonowym okapem.',
+      caption: 'Piaskowiec i beton przed południem',
+    },
     gallery: [
       {
         ...WIDE,
@@ -148,13 +153,6 @@ export const projects: readonly Project[] = [
         alt: 'Salon z betonowym sufitem, kamienną ścianą z kominkiem i szkłem od strony lasu.',
         caption: 'Sufit przechodzi w okap bez zmiany poziomu',
         placement: 'full',
-      },
-      {
-        ...PORTRAIT,
-        src: '/images/rezydencja-w-lesie/04-kamien.webp',
-        alt: 'Cień gałęzi na łupanym piaskowcu pod betonowym okapem.',
-        caption: 'Piaskowiec i beton przed południem',
-        placement: 'narrow-right',
       },
     ],
     drawing: {
@@ -223,14 +221,14 @@ export const projects: readonly Project[] = [
         src: '/images/apartament-07/04-okno.webp',
         alt: 'Dębowa ława dochodząca do głębokiej wnęki okna skrzynkowego.',
         caption: 'Styk ławy z wnęką okna skrzynkowego',
-        placement: 'narrow-left',
+        placement: 'narrow',
       },
       {
         ...LANDSCAPE,
         src: '/images/apartament-07/03-amfilada.webp',
         alt: 'Widok przez dwie pary otwartych drzwi na łóżko i okno w ostatnim pokoju.',
         caption: 'Oś trzech pokoi',
-        placement: 'wide-right',
+        placement: 'wide',
       },
     ],
     drawing: {
@@ -285,20 +283,19 @@ export const projects: readonly Project[] = [
       caption: 'Wejście od strony polany',
       focus: '50% 45%',
     },
+    detail: {
+      ...PORTRAIT,
+      src: '/images/dom-miedzy-drzewami/04-slup.webp',
+      alt: 'Stalowy słup podtrzymujący czarną elewację, ustawiony między korzeniami świerka.',
+      caption: 'Stopa fundamentowa między korzeniami',
+    },
     gallery: [
       {
         ...LANDSCAPE,
         src: '/images/dom-miedzy-drzewami/03-pokoj-na-pietrze.webp',
         alt: 'Pokój wyłożony świerkiem z kwadratowym oknem na las i wąskim blatem do pracy.',
         caption: 'Pokój do pracy na piętrze',
-        placement: 'wide-left',
-      },
-      {
-        ...PORTRAIT,
-        src: '/images/dom-miedzy-drzewami/04-slup.webp',
-        alt: 'Stalowy słup podtrzymujący czarną elewację, ustawiony między korzeniami świerka.',
-        caption: 'Stopa fundamentowa między korzeniami',
-        placement: 'offset-right',
+        placement: 'full',
       },
     ],
     drawing: {
@@ -362,14 +359,14 @@ export const projects: readonly Project[] = [
         src: '/images/pawilon-uslugowy/04-podcien.webp',
         alt: 'Podcień między rzędem drewnianych słupów a szklaną ścianą, mokry plac po deszczu.',
         caption: 'Podcień jest otwarty przez całą dobę',
-        placement: 'offset-right',
+        placement: 'half',
       },
       {
         ...LANDSCAPE,
         src: '/images/pawilon-uslugowy/02-sala.webp',
         alt: 'Sala kawiarni z drewnianymi belkami, betonową ladą i stołami przy oknach.',
         caption: 'Sala kawiarni',
-        placement: 'full',
+        placement: 'half',
       },
     ],
     drawing: {
@@ -430,6 +427,12 @@ export const projects: readonly Project[] = [
       alt: 'Jasna skrzynia ze sklejki i schody wstawione między kamienną ścianę a starą więźbę.',
       caption: 'Nowa skrzynia odsunięta od muru',
     },
+    detail: {
+      ...PORTRAIT,
+      src: '/images/adaptacja-starej-stodoly/04-styk.webp',
+      alt: 'Narożnik, w którym spotykają się kamień, stare deski i nowa rama okienna.',
+      caption: 'Kamień, stare deski i nowa rama okna',
+    },
     gallery: [
       {
         ...WIDE,
@@ -437,13 +440,6 @@ export const projects: readonly Project[] = [
         alt: 'Wysoka izba z odsłoniętą więźbą, długim stołem i widokiem na pola przez dawny wjazd.',
         caption: 'Izba dzienna otwarta po kalenicę',
         placement: 'full',
-      },
-      {
-        ...PORTRAIT,
-        src: '/images/adaptacja-starej-stodoly/04-styk.webp',
-        alt: 'Narożnik, w którym spotykają się kamień, stare deski i nowa rama okienna.',
-        caption: 'Kamień, stare deski i nowa rama okna',
-        placement: 'narrow-left',
       },
     ],
     drawing: {
@@ -488,7 +484,12 @@ export function getNextProject(slug: string): Project {
 
 /** Every photograph of a project, in the order it appears on its page. */
 export function getProjectPhotos(project: Project): Photo[] {
-  return [project.cover, project.companion, ...project.gallery];
+  return [
+    project.cover,
+    project.companion,
+    ...(project.detail ? [project.detail] : []),
+    ...project.gallery,
+  ];
 }
 
 export function getCategoryNames(project: Project): string {

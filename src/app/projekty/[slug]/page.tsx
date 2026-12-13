@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { narrowFrame, wideFrame } from '@/components/projects/frames';
 import { GalleryPhoto, GalleryProvider } from '@/components/projects/gallery';
 import { SectionDrawing } from '@/components/projects/section-drawing';
 import { Photograph } from '@/components/ui/photograph';
@@ -33,36 +34,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-const placements: Record<PhotoPlacement, { className: string; sizes: string }> =
-  {
-    full: {
-      className:
-        'col-span-full -mx-[clamp(1.25rem,4.5vw,5.5rem)] [&_figcaption]:mx-[clamp(1.25rem,4.5vw,5.5rem)]',
-      sizes: '100vw',
-    },
-    'wide-left': {
-      className: 'col-span-full lg:col-span-8',
-      sizes: '(max-width: 1023px) 92vw, 62vw',
-    },
-    'wide-right': {
-      className: 'col-span-full lg:col-span-8 lg:col-start-5',
-      sizes: '(max-width: 1023px) 92vw, 62vw',
-    },
-    'narrow-left': {
-      className: 'col-span-3 lg:col-span-4',
-      sizes: '(max-width: 767px) 70vw, (max-width: 1023px) 46vw, 31vw',
-    },
-    'narrow-right': {
-      className:
-        'col-span-3 col-start-2 md:col-start-4 lg:col-span-4 lg:col-start-9',
-      sizes: '(max-width: 767px) 70vw, (max-width: 1023px) 46vw, 31vw',
-    },
-    'offset-right': {
-      className:
-        'col-span-full md:col-span-5 md:col-start-2 lg:col-span-6 lg:col-start-6',
-      sizes: '(max-width: 1023px) 92vw, 47vw',
-    },
-  };
+const placements: Record<
+  PhotoPlacement,
+  { className: string; ratio: string; sizes: string }
+> = {
+  full: {
+    className: 'mx-[calc(50%-50vw)] [&_figcaption]:shell',
+    ratio: 'aspect-[3/2] md:aspect-[16/9]',
+    sizes: '100vw',
+  },
+  half: {
+    className: 'md:col-span-3 lg:col-span-6',
+    ratio: 'aspect-[3/2]',
+    sizes: '(max-width: 767px) 92vw, 46vw',
+  },
+  narrow: {
+    className: narrowFrame.span,
+    ratio: narrowFrame.ratio,
+    sizes: narrowFrame.sizes,
+  },
+  wide: {
+    className: wideFrame.span,
+    ratio: wideFrame.ratio,
+    sizes: wideFrame.sizes,
+  },
+};
 
 export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
@@ -111,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
               Założenia projektowe
             </h2>
             <p className="type-lead">{project.lead}</p>
-            <div className="mt-10 grid gap-5 lg:mt-14 lg:ml-[calc((100%-5*1.5rem)/6+1.5rem)]">
+            <div className="mt-10 grid gap-5 lg:mt-14">
               {project.premise.map((paragraph) => (
                 <p key={paragraph} className="max-w-[60ch]">
                   {paragraph}
@@ -132,7 +128,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <section
           aria-labelledby="materials-title"
-          className="shell grid-forma gap-y-8 py-20 lg:py-36"
+          className="shell grid-forma gap-y-8 py-20 lg:grid-rows-[auto_1fr] lg:gap-y-14 lg:py-36"
         >
           <h2
             id="materials-title"
@@ -140,13 +136,15 @@ export default async function ProjectPage({ params }: Props) {
           >
             Materiały
           </h2>
-          <div className="col-span-full lg:col-span-7 lg:col-start-6">
+          <div
+            className={`col-span-full lg:col-span-7 lg:col-start-6 lg:row-span-2 ${project.detail ? 'md:col-span-3' : ''}`}
+          >
             <p className="max-w-[46ch] type-lead">{project.materialsIntro}</p>
             <dl className="mt-10">
               {project.materials.map(({ name, use }) => (
                 <div
                   key={name}
-                  className="grid gap-x-6 border-t border-linia py-4 last:border-b sm:grid-cols-[2fr_3fr]"
+                  className="grid gap-x-6 border-t border-linia py-4 last:border-b sm:grid-cols-[2fr_3fr] md:max-lg:grid-cols-1"
                 >
                   <dt className="font-medium">{name}</dt>
                   <dd className="text-lupek">{use}</dd>
@@ -154,26 +152,31 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </dl>
           </div>
+          {project.detail && (
+            <GalleryPhoto
+              photo={project.detail}
+              sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 31vw"
+              className="col-span-full mt-6 md:col-span-3 md:mt-0 lg:col-span-4 lg:row-start-2"
+            />
+          )}
         </section>
 
-        <section
-          aria-label="Galeria"
-          className="shell grid-forma items-start gap-y-16 lg:gap-y-32"
-        >
+        <section aria-label="Galeria" className="shell grid-forma">
           {project.gallery.map((photo) => {
-            const { className, sizes } = placements[photo.placement];
+            const { className, ratio, sizes } = placements[photo.placement];
             return (
               <GalleryPhoto
                 key={photo.src}
                 photo={photo}
                 sizes={sizes}
-                className={className}
+                ratio={ratio}
+                className={`col-span-full row-span-2 mb-12 grid grid-rows-subgrid last:mb-0 ${className}`}
               />
             );
           })}
         </section>
 
-        <p className="shell pt-16 type-note text-lupek lg:pt-24">
+        <p className="shell pt-12 type-note text-lupek lg:pt-20">
           Projekt koncepcyjny. Budynek nie istnieje, zdjęcia wygenerowano z
           użyciem AI.
         </p>

@@ -1,13 +1,8 @@
 export type ProjectCategory =
   'mieszkaniowa' | 'wnetrza' | 'komercyjna' | 'adaptacje';
 
-export type PhotoPlacement =
-  | 'full'
-  | 'wide-left'
-  | 'wide-right'
-  | 'narrow-left'
-  | 'narrow-right'
-  | 'offset-right';
+/** Placements fill whole rows: full, half + half, or narrow + wide. */
+export type PhotoPlacement = 'full' | 'half' | 'narrow' | 'wide';
 
 export interface Photo {
   src: string;
@@ -52,6 +47,8 @@ export interface Project {
   cover: Photo;
   /** Upright or tighter frame used next to the design premise. */
   companion: Photo;
+  /** Upright close-up shown next to the list of materials. */
+  detail?: Photo;
   gallery: readonly GalleryPhoto[];
   drawing: SectionDrawing;
 }

@@ -9,6 +9,12 @@ import {
 import * as m from 'motion/react-m';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+  type Frame,
+  fullFrame,
+  narrowFrame,
+  wideFrame,
+} from '@/components/projects/frames';
 import { ProjectCaption } from '@/components/projects/project-caption';
 import { Photograph } from '@/components/ui/photograph';
 import { categoryLabels, projects } from '@/data/projects';
@@ -24,23 +30,13 @@ const filters: ReadonlyArray<{ id: Filter; label: string }> = [
   })),
 ];
 
-/** Frames repeat every six projects; each row pairs two different proportions. */
-const frames = [
-  { span: 'lg:col-span-8', ratio: 'aspect-[3/2]', upright: false },
-  { span: 'lg:col-span-4 lg:mt-48', ratio: 'aspect-[3/4]', upright: true },
-  { span: 'lg:col-span-5', ratio: 'aspect-[4/5]', upright: true },
-  {
-    span: 'lg:col-span-6 lg:col-start-7 lg:mt-32',
-    ratio: 'aspect-[3/2]',
-    upright: false,
-  },
-  { span: 'lg:col-span-7', ratio: 'aspect-[16/10]', upright: false },
-  {
-    span: 'lg:col-span-4 lg:col-start-9 lg:mt-40',
-    ratio: 'aspect-[3/4]',
-    upright: true,
-  },
-] as const;
+/** Rows alternate: wide and narrow, then narrow and wide. */
+const frames = [wideFrame, narrowFrame, narrowFrame, wideFrame];
+
+function getFrame(index: number, count: number): Frame {
+  const isUnpaired = index === count - 1 && count % 2 === 1;
+  return isUnpaired ? fullFrame : (frames[index % frames.length] ?? wideFrame);
+}
 
 function isFilter(value: string | null): value is Filter {
   return filters.some(({ id }) => id === value);
@@ -98,10 +94,10 @@ export function ProjectGrid({
 
       <LazyMotion features={domMax} strict>
         <MotionConfig reducedMotion="user">
-          <ul className="mt-10 grid-forma items-start gap-y-16 lg:mt-14 lg:gap-y-28">
+          <ul className="mt-10 grid-forma lg:mt-14">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((project, index) => {
-                const frame = frames[index % frames.length] ?? frames[0];
+                const frame = getFrame(index, visible.length);
                 return (
                   <m.li
                     key={project.slug}
@@ -110,18 +106,18 @@ export function ProjectGrid({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.35, ease: [0.22, 0.7, 0.2, 1] }}
-                    className={`col-span-full md:col-span-3 ${frame.span}`}
+                    className={`col-span-full row-span-2 mb-14 grid grid-rows-subgrid data-motion-pop-id:grid-rows-[1fr_auto] lg:mb-20 ${frame.span}`}
                   >
                     <Link
                       href={`/projekty/${project.slug}`}
-                      className="group block"
+                      className="group row-span-2 grid grid-rows-subgrid"
                     >
                       <Photograph
                         photo={
                           frame.upright ? project.companion : project.cover
                         }
                         ratio={frame.ratio}
-                        sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 62vw"
+                        sizes={frame.sizes}
                         priority={index === 0}
                         className="transition-transform duration-700 ease-forma group-hover:scale-[1.025]"
                       />

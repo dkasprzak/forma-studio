@@ -26,7 +26,7 @@ export default function ProjectsPage() {
       <Suspense fallback={<ProjectGrid />}>
         <FilterableProjectGrid />
       </Suspense>
-      <div className="h-24 lg:h-40" />
+      <div className="h-10 lg:h-20" />
       <ContactGround />
     </>
   );

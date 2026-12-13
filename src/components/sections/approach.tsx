@@ -26,7 +26,7 @@ const principles = [
 ];
 
 export function Approach() {
-  const detail = getProject('dom-na-zboczu')?.gallery[1];
+  const detail = getProject('dom-na-zboczu')?.detail;
   if (!detail) return null;
 
   return (

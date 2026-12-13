@@ -9,7 +9,7 @@ Nadrzędna specyfikacja: `PROJECT_SPEC.md` (numery w kolumnie „Spec.” odsył
 | Punkt | Warunek                                 | Status |
 | ----- | --------------------------------------- | ------ |
 | PK1   | Design system i strona główna           | ✅     |
-| PK2   | Wszystkie podstrony                     | ⬜     |
+| PK2   | Wszystkie podstrony                     | ✅     |
 | PK3   | Formularz konsultacji i asystent AI     | ⬜     |
 | PK4   | Audyt wizualny i dwie iteracje poprawek | ⬜     |
 
@@ -37,20 +37,20 @@ Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono,
 
 | ID   | Zadanie                                               | Spec.  | Zależy od | Skill / narzędzie | Kryterium akceptacji                              | Status |
 | ---- | ----------------------------------------------------- | ------ | --------- | ----------------- | ------------------------------------------------- | ------ |
-| 2.1  | `/projekty` z filtrem w adresie                       | 12     | 1.9       | Frontend Design   | Pięć filtrów działa, stan w URL, animacja przejść | 🟡     |
-| 2.2  | `/projekty/[slug]`, przekrój, galeria z powiększeniem | 13     | 1.9       | Frontend Design   | Sześć stron, galeria z klawiatury, powrót focusu  | 🟡     |
-| 2.3  | `/studio`                                             | 10     | 1.3       | Frontend Design   | Bez zmyślonych osiągnięć i osób                   | ⬜     |
-| 2.4  | `/oferta`                                             | 10, 11 | 1.9       | –                 | Pięć usług, kotwice ze strony głównej działają    | ⬜     |
-| 2.5  | `/proces`                                             | 10, 11 | 1.9       | –                 | Pięć etapów: praca, wkład inwestora, efekt        | ⬜     |
-| 2.6  | `/kontakt`                                            | 10     | 1.3       | –                 | Dane oznaczone jako demonstracyjne                | ⬜     |
-| 2.7  | `/polityka-prywatnosci`                               | 10     | 3.1       | Miodkuj           | Opis zgodny z działaniem formularza i asystenta   | ⬜     |
-| 2.8  | 404 i strona błędu                                    | 20     | 1.3       | –                 | Jest droga powrotu                                | ⬜     |
-| 2.9  | Metadane, Open Graph, sitemap, robots                 | 19     | 2.1–2.7   | –                 | Każda podstrona ma własne metadane                | 🟡     |
-| 2.10 | Kontrola podstron i odnośników                        | 18, 24 | 2.1–2.9   | Playwright        | Zero martwych linków, zero przewijania w poziomie | ⬜     |
+| 2.1  | `/projekty` z filtrem w adresie                       | 12     | 1.9       | Frontend Design   | Pięć filtrów działa, stan w URL, animacja przejść | ✅     |
+| 2.2  | `/projekty/[slug]`, przekrój, galeria z powiększeniem | 13     | 1.9       | Frontend Design   | Sześć stron, galeria z klawiatury, powrót focusu  | ✅     |
+| 2.3  | `/studio`                                             | 10     | 1.3       | Frontend Design   | Bez zmyślonych osiągnięć i osób                   | ✅     |
+| 2.4  | `/oferta`                                             | 10, 11 | 1.9       | –                 | Pięć usług, kotwice ze strony głównej działają    | ✅     |
+| 2.5  | `/proces`                                             | 10, 11 | 1.9       | –                 | Pięć etapów: praca, wkład inwestora, efekt        | ✅     |
+| 2.6  | `/kontakt`                                            | 10     | 1.3       | –                 | Dane oznaczone jako demonstracyjne                | ✅     |
+| 2.7  | `/polityka-prywatnosci`                               | 10     | 3.1       | Miodkuj           | Opis zgodny z działaniem formularza i asystenta   | 🟡     |
+| 2.8  | 404 i strona błędu                                    | 20     | 1.3       | –                 | Jest droga powrotu                                | ✅     |
+| 2.9  | Metadane, Open Graph, sitemap, robots                 | 19     | 2.1–2.7   | –                 | Każda podstrona ma własne metadane                | ✅     |
+| 2.10 | Kontrola podstron i odnośników                        | 18, 24 | 2.1–2.9   | Playwright        | Zero martwych linków, zero przewijania w poziomie | ✅     |
 
-Zadania 2.1 i 2.2: filtr, galeria i brak poziomego przewijania sprawdzone w przeglądarce, brakuje kontroli wizualnej na zrzutach. Zadanie 2.9: gotowe `pageMetadata()` i obraz Open Graph, brakuje `sitemap.ts` i `robots.ts`.
+Zadanie 2.7: polityka opisuje stan obecny, czyli stronę bez formularza. Po zadaniach 3.1–3.4 trzeba zmienić `src/data/privacy.ts`.
 
-`/konsultacja` powstaje w etapie 3. Do tego czasu w PK2 będzie miała stronę z wprowadzeniem, żeby odnośniki działały.
+`/konsultacja` powstaje w etapie 3. Na razie ma wprowadzenie z listą pięciu kroków i informacją, że formularz jest w przygotowaniu.
 
 ## Etap 3. Funkcjonalności → PK3
 
@@ -91,15 +91,17 @@ Zadania 2.1 i 2.2: filtr, galeria i brak poziomego przewijania sprawdzone w prze
 
 ## Wykryte problemy
 
-| Nr  | Problem                                                                                                                             | Stan                                        |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| P1  | Hero: korona drzewa pod pozycją „Kontakt”                                                                                           | Zamknięte, sprawdzone na zrzutach           |
-| P2  | Hero: linia terenu rysowała się jako przerywana                                                                                     | Zamknięte, sprawdzone na zrzutach           |
-| P3  | Hero na telefonie: nagłówek wchodził na drzewa                                                                                      | Zamknięte, sprawdzone na zrzutach           |
-| P4  | Przekrój: podpisy „Rezydencja” i „Pawilon” wchodziły w ciemny grunt                                                                 | Zamknięte, sprawdzone na zrzutach           |
-| P5  | Katalog nie jest repozytorium Git, więc nie ma commitów                                                                             | Zamknięte, repozytorium założone 13.12.2026 |
-| P6  | Brak osobnego Playwright CLI                                                                                                        | Zastąpione przez `@playwright/test`         |
-| P7  | Zdjęcie hero wywoływało poziome przewijanie od 768 px                                                                               | Zamknięte, pomiar na 6 szerokościach        |
-| P8  | Na 375 px nagłówek hero wchodził na dom, na 1024 px podpisy przekroju na tekst                                                      | Zamknięte, sprawdzone na zrzutach           |
-| P10 | `/projekty`: siatka ma te same przesunięcia w pionie (`lg:mt-*` w `project-grid.tsx`), które użytkownik odrzucił na stronie głównej | Do poprawy w 2.1                            |
-| P9  | `/studio`, `/oferta`, `/proces`, `/kontakt`, `/konsultacja` i `/polityka-prywatnosci` zwracają 404                                  | Oczekiwane do końca etapu 2                 |
+| Nr  | Problem                                                                                       | Stan                                                                           |
+| --- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| P1  | Hero: korona drzewa pod pozycją „Kontakt”                                                     | Zamknięte, sprawdzone na zrzutach                                              |
+| P2  | Hero: linia terenu rysowała się jako przerywana                                               | Zamknięte, sprawdzone na zrzutach                                              |
+| P3  | Hero na telefonie: nagłówek wchodził na drzewa                                                | Zamknięte, sprawdzone na zrzutach                                              |
+| P4  | Przekrój: podpisy „Rezydencja” i „Pawilon” wchodziły w ciemny grunt                           | Zamknięte, sprawdzone na zrzutach                                              |
+| P5  | Katalog nie jest repozytorium Git, więc nie ma commitów                                       | Zamknięte, repozytorium założone 13.12.2026                                    |
+| P6  | Brak osobnego Playwright CLI                                                                  | Zastąpione przez `@playwright/test`                                            |
+| P7  | Zdjęcie hero wywoływało poziome przewijanie od 768 px                                         | Zamknięte, pomiar na 6 szerokościach                                           |
+| P8  | Na 375 px nagłówek hero wchodził na dom, na 1024 px podpisy przekroju na tekst                | Zamknięte, sprawdzone na zrzutach                                              |
+| P10 | `/projekty`: siatka miała przesunięcia w pionie, które użytkownik odrzucił na stronie głównej | Zamknięte, krawędzie zmierzone dla wszystkich filtrów                          |
+| P9  | Sześć podstron zwracało 404                                                                   | Zamknięte, 14 adresów odpowiada kodem 200                                      |
+| P11 | Galerie realizacji: samotne zdjęcia i nierówne krawędzie                                      | Zamknięte, detale przeniesione do sekcji „Materiały”, reszta w pełnych rzędach |
+| P12 | Odnośniki w stopce i część odnośników tekstowych mają mniej niż 48 px wysokości               | Do sprawdzenia w 4.1                                                           |

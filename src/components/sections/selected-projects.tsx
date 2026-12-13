@@ -1,26 +1,11 @@
 import Link from 'next/link';
+import { narrowFrame, wideFrame } from '@/components/projects/frames';
 import { ProjectCaption } from '@/components/projects/project-caption';
 import { Photograph } from '@/components/ui/photograph';
 import { getFeaturedProjects } from '@/data/projects';
 
-/**
- * A 3:2 frame on eight columns is as tall as a 3:4 frame on four, so a narrow
- * and a wide photograph fill a whole row. The second row mirrors the first.
- * The wide frame sets the height; the narrow one stretches over the gutter.
- */
-const narrow = {
-  upright: true,
-  span: 'md:col-span-2 lg:col-span-4',
-  ratio: 'aspect-[4/5] md:aspect-auto md:h-full',
-  sizes: '(max-width: 767px) 92vw, 31vw',
-};
-const wide = {
-  upright: false,
-  span: 'md:col-span-4 lg:col-span-8',
-  ratio: 'aspect-[3/2]',
-  sizes: '(max-width: 767px) 92vw, 62vw',
-};
-const frames = [narrow, wide, wide, narrow];
+/** The second row mirrors the first. */
+const frames = [narrowFrame, wideFrame, wideFrame, narrowFrame];
 
 export function SelectedProjects() {
   return (
@@ -32,7 +17,7 @@ export function SelectedProjects() {
 
         <ul className="grid-forma">
           {getFeaturedProjects().map((project, index) => {
-            const frame = frames[index % frames.length] ?? wide;
+            const frame = frames[index % frames.length] ?? wideFrame;
             return (
               <li
                 key={project.slug}
