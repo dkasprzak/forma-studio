@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "miodkuj@miodkuj": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "playwright@anthropic-plugin-directory": true
+  }
+}

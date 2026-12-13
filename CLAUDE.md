@@ -23,12 +23,7 @@ Pracuj bez przerw do PK1–PK4 z `TASKS.md`, drobne decyzje podejmuj samodzielni
 `pnpm` nie jest zainstalowany globalnie. Używaj `corepack pnpm …`.
 
 ```bash
-corepack pnpm install
 corepack pnpm dev -p 3210        # serwer deweloperski (w tle)
-corepack pnpm lint
-corepack pnpm typecheck
-corepack pnpm build
-corepack pnpm format
 corepack pnpm test               # testy Playwright, powstaną w zadaniu 3.5
 ```
 
@@ -38,15 +33,13 @@ Długie pliki zapisuj po kilka na raz. Jedno polecenie powłoki powyżej ok. 30 
 
 ## Stack i architektura
 
-Next.js 16 (App Router), React 19, TypeScript 5 strict z `noUncheckedIndexedAccess`, Tailwind 4, Motion, React Hook Form, Zod 4, `@anthropic-ai/sdk`, Playwright. Cel: Vercel. Przed użyciem API biblioteki sprawdź dokumentację (Context7), bo wersje są nowsze niż typowe przykłady.
+Cel: Vercel. Przed użyciem API biblioteki sprawdź dokumentację (Context7), bo wersje są nowsze niż typowe przykłady.
 
-- `src/app` strony · `src/components/{ui,layout,sections,projects,forms,ai}` · `src/data` treści · `src/lib` logika · `src/types` typy.
 - Server Components domyślnie. `'use client'` tylko tam, gdzie jest interakcja.
 - Treści i dane trzymaj w `src/data`. Metadane strony buduj przez `pageMetadata()`.
 - Używaj istniejących elementów: `Photograph`, `PageIntro`, `ButtonLink`, `ContactGround`, klasy `shell`, `grid-forma`, `type-*`, `link-line`, `section-gap`.
 - Kolory wyłącznie z tokenów (domyślna paleta Tailwind jest wyłączona).
 - Motion przez `LazyMotion` i `motion/react-m`. Odsłanianie zdjęć robi CSS (`photo-reveal`).
-- Bez martwego kodu i abstrakcji na zapas.
 
 ## Jakość
 
