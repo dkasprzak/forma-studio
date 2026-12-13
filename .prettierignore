@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+.next
+public
+artifacts
+.claude
+next-env.d.ts
+test-results
+playwright-report
+PROJECT_SPEC.md
