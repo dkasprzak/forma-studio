@@ -24,7 +24,7 @@ Pracuj bez przerw do PK1–PK4 z `TASKS.md`, drobne decyzje podejmuj samodzielni
 
 ```bash
 corepack pnpm dev -p 3210        # serwer deweloperski (w tle)
-corepack pnpm test               # testy Playwright, powstaną w zadaniu 3.5
+corepack pnpm test               # testy Playwright
 ```
 
 Zrzuty: `node scripts/screenshots.mjs <etykieta> [ścieżki] [szerokości]`, wynik w `artifacts/screenshots/<etykieta>`. W Git Bash poprzedź je `BASE_URL=http://localhost:3210 MSYS_NO_PATHCONV=1`, bo inaczej `/` zmieni się w ścieżkę Windows. Nie eksportuj tej zmiennej na stałe: psuje `corepack`.
