@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "playwright test",
+    "test": "next build && playwright test",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {

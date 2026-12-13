@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Polityka prywatności',
   description:
-    'Co dzieje się z danymi na stronie FORMA Studio: bez plików cookie, statystyk i wysyłania wiadomości.',
+    'Co dzieje się z danymi na stronie FORMA Studio: co zostaje w przeglądarce, a co trafia do asystenta.',
   path: '/polityka-prywatnosci',
 });
 
@@ -13,7 +13,10 @@ export default function PrivacyPage() {
   return (
     <>
       <PageIntro title="Polityka prywatności">
-        <p>Ta strona nie zbiera Twoich danych. Poniżej szczegóły.</p>
+        <p>
+          Danych kontaktowych z formularza nigdzie nie wysyłamy. Opis inwestycji
+          wysyłasz tylko wtedy, gdy poprosisz asystenta o brief.
+        </p>
       </PageIntro>
       <div className="shell pb-24 lg:pb-44">
         {privacySections.map(({ title, text }) => (

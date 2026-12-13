@@ -16,8 +16,18 @@ export const privacySections = [
   {
     title: 'Formularz konsultacji',
     text: [
-      'Formularz nie jest jeszcze dostępny. Na tej stronie nie da się teraz wpisać ani wysłać żadnych danych.',
-      'Zanim zacznie działać, opiszemy tutaj, co dzieje się z odpowiedziami.',
+      'Formularz niczego nie wysyła. Odpowiedzi z kroków o projekcie, inwestycji i preferencjach zapisujemy w pamięci tej karty przeglądarki (sessionStorage), żeby nie zginęły po odświeżeniu strony. Znikną, gdy zamkniesz kartę albo wybierzesz „Wyczyść odpowiedzi” w podsumowaniu.',
+      'Imienia i nazwiska, adresu e-mail i telefonu nie zapisujemy nawet tam. Są tylko w otwartym formularzu i znikają po odświeżeniu strony.',
+      'Przycisk „Skopiuj podsumowanie” umieszcza w schowku wszystkie odpowiedzi, także dane kontaktowe.',
+    ],
+  },
+  {
+    title: 'Asystent inwestora',
+    text: [
+      'Asystent działa dopiero wtedy, gdy wybierzesz „Przygotuj brief”. Na nasz serwer trafiają wtedy odpowiedzi z trzech pierwszych kroków, bez kroku z danymi kontaktowymi. Serwer ich nie zapisuje.',
+      'Jeśli model AI jest podłączony, serwer przekazuje te odpowiedzi firmie Anthropic, która udostępnia model Claude. Wcześniej usuwa z opisów adresy e-mail i numery telefonów. Innych danych osobowych nie rozpozna, więc nie wpisuj ich w opisach.',
+      'W trybie demonstracyjnym brief powstaje na naszym serwerze i odpowiedzi nie trafiają do Anthropic. Przy każdym wyniku piszemy, w którym trybie powstał.',
+      'Żeby ograniczyć liczbę zapytań, serwer trzyma w pamięci adres IP i godziny zapytań z ostatnich 10 minut. Starsze wpisy usuwa przy następnym zapytaniu.',
     ],
   },
   {

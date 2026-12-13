@@ -24,6 +24,7 @@ export function ContactGround() {
             <p className="mb-8 max-w-[42ch] text-porost">
               Na początek wystarczy kilka odpowiedzi o działce, powierzchni i
               terminie. Jeśli czegoś jeszcze nie wiesz, zostaw puste pole.
+              Asystent inwestora ułoży z odpowiedzi brief na pierwsze spotkanie.
             </p>
             <ButtonLink href="/konsultacja" tone="mist">
               Opowiedz nam o inwestycji

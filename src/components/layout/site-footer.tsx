@@ -34,7 +34,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/konsultacja" className={linkClass}>
-                Formularz konsultacji
+                Konsultacja i Asystent inwestora
               </Link>
             </li>
             <li>

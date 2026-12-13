@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ConsultationLink } from '@/components/layout/consultation-link';
 import { MobileMenu } from '@/components/layout/mobile-menu';
 import { NavLinks } from '@/components/layout/nav-links';
 import { Logo } from '@/components/ui/logo';
@@ -14,10 +15,13 @@ export function SiteHeader() {
         >
           <Logo className="h-8 w-auto lg:h-10" />
         </Link>
-        <nav aria-label="Główna" className="hidden md:block">
-          <NavLinks className="flex gap-8 lg:gap-11" linkClassName="py-3" />
-        </nav>
-        <MobileMenu />
+        <div className="flex items-center gap-2 md:gap-7 lg:gap-11">
+          <nav aria-label="Główna" className="hidden md:block">
+            <NavLinks className="flex gap-6 lg:gap-11" linkClassName="py-3" />
+          </nav>
+          <ConsultationLink />
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

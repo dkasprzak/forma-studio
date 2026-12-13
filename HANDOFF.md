@@ -1,21 +1,19 @@
 # Stan projektu
 
-Ostatnia aktualizacja: 13.12.2026, PK2 zaakceptowany.
+Ostatnia aktualizacja: 13.12.2026, etap 3 ukończony, PK3 czeka na akceptację.
 
 ## W skrócie
 
-Etapy 1 i 2 są ukończone, użytkownik zaakceptował **PK1** i **PK2** 13.12.2026. Działają wszystkie podstrony. Następny jest etap 3: formularz konsultacji i asystent AI, aż do PK3.
+Etapy 1–3 są ukończone. Użytkownik zaakceptował **PK1** i **PK2**. **PK3 (formularz i asystent) przedstawiono, ale użytkownik nie potwierdził go wprost.** Formularz mu się podoba, a jego uwagę o trudnym wejściu do formularza i asystenta uwzględniono. Następny jest etap 4: audyt wizualny, aż do PK4.
 
 ## Następne zadanie
 
-**Zadanie 3.1: schemat Zod i stan formularza** (specyfikacja, punkt 15).
+**Najpierw zapytaj o akceptację PK3.** Potem **zadanie 4.1: zrzuty i `VISUAL_AUDIT.md`** (specyfikacja, punkt 21).
 
-1. Sprawdź w Context7 aktualne API Zod 4, React Hook Form i `@hookform/resolvers`.
-2. Opisz schemat każdego z pięciu kroków. Nazwy i kolejność kroków są w `src/data/consultation.ts`. Ustalenia są niżej, w sekcji „Ustalenia do etapu 3”.
-3. Dodaj zapis odpowiedzi w `sessionStorage`, bez danych kontaktowych.
-4. Przejdź do 3.2 i zastąp formularzem wprowadzenie w `src/app/konsultacja/page.tsx`.
-
-Asystenta (3.3, 3.4) zbuduj i sprawdź najpierw w trybie demonstracyjnym. Wywołanie płatnego API wymaga zgody użytkownika.
+1. Uruchom serwer i zrób komplet zrzutów: `node scripts/screenshots.mjs audyt-1`. Skrypt pokazuje tylko pierwszy krok `/konsultacja`. Dalsze kroki są na zrzutach w `artifacts/screenshots/pk3` (katalog poza repozytorium).
+2. Oceń widoki na podstawie obrazu i zapisz wnioski w `VISUAL_AUDIT.md`.
+3. Sprawdź P12 (odnośniki niższe niż 48 px).
+4. Przejdź do 4.2 ze skillem `impeccable`.
 
 ## Ukończone
 
@@ -25,16 +23,18 @@ Asystenta (3.3, 3.4) zbuduj i sprawdź najpierw w trybie demonstracyjnym. Wywoł
 - `/projekty` z filtrem i sześć stron realizacji z przekrojem i galerią.
 - `/studio`, `/oferta`, `/proces`, `/kontakt`, strona 404 i strona błędu.
 - Metadane podstron, Open Graph, `sitemap.ts`, `robots.ts`.
+- `/konsultacja`: formularz w pięciu krokach (`src/components/forms`, `src/lib/consultation`).
+- Asystent inwestora: `POST /api/asystent` (`src/lib/assistant`) i interfejs (`src/components/ai`).
+- `/polityka-prywatnosci` opisuje formularz i asystenta.
+- Testy Playwright w `tests/`. `corepack pnpm test` najpierw buduje stronę.
 
 ## W toku
 
-- **2.7 `/polityka-prywatnosci`:** opisuje stronę bez formularza. Po 3.1–3.4 zmień `src/data/privacy.ts`.
-- **`/konsultacja`:** tylko wprowadzenie z listą kroków i informacją, że formularz jest w przygotowaniu.
 - **5.4:** `.env.example` gotowy, brak README.
 
 ## Nie istnieje
 
-Formularz, asystent, testy Playwright w repozytorium, `VISUAL_AUDIT.md`, `README.md`.
+`VISUAL_AUDIT.md`, `README.md`.
 
 ## Najważniejsze decyzje
 
@@ -49,34 +49,38 @@ Formularz, asystent, testy Playwright w repozytorium, `VISUAL_AUDIT.md`, `README
 - **Repozytorium Git** założone 13.12.2026, gałąź `main`, remote `origin` na GitHubie. Zrzuty z `artifacts/` są poza repozytorium.
 - **Nagłówek nie jest przyklejony.** Na końcu każdej strony jest nawigacja w stopce.
 
-### Ustalenia do etapu 3
+### Formularz i asystent
 
-- Odpowiedzi formularza trzymamy w `sessionStorage`, bez danych kontaktowych. Dane kontaktowe są tylko w pamięci karty. Musi to opisywać polityka prywatności.
-- Pola opcjonalne mogą zostać puste, strona główna obiecuje to wprost („zostaw puste pole”).
-- Formularz niczego nie wysyła i mówi o tym w podsumowaniu. Na końcu: kopiowanie podsumowania i asystent.
-- Asystent: `POST /api/asystent`, wynik o stałej strukturze (brief, potrzeby, zagadnienia, dokumenty, kroki) w trybie `ai` albo `demo`. Tryb demonstracyjny jest deterministyczny i liczony na serwerze.
-- Model: `claude-opus-5-5` z `effort: low`, ustrukturyzowany wynik, limit długości pól, limit na IP i dzienny (`ASSISTANT_DAILY_LIMIT`). Limity w pamięci działają na pojedynczą instancję serwera, zapisz to w README jako ograniczenie.
-- Prompt injection: dane użytkownika jako JSON oznaczony jako dane, usuwanie e-maili i telefonów z pól opisowych, wynik renderowany jako zwykły tekst.
+- **Lista kroków jest formularzem.** Otwarty wiersz ma pola, wypełnione mają „Zmień”, a w kroku 5 cała lista staje się podsumowaniem.
+- **Asystent jest przed krokiem „Kontakt”**, w wierszu bez numeru. Decyzja użytkownika: nie trzeba podawać danych, żeby dostać brief. Edycja kroków 1–3 zamyka asystenta, więc wynik zawsze pasuje do odpowiedzi.
+- **Przycisk „Konsultacja” w nagłówku** na każdej szerokości. Pięć pozycji menu ze specyfikacji zostało bez zmian.
+- Odpowiedzi są w `sessionStorage`, dane kontaktowe tylko w pamięci karty. Po odświeżeniu formularz wraca najdalej do kroku 4. Formularz niczego nie wysyła i mówi o tym.
+- Błędy pól pojawiają się po „Dalej” i znikają podczas poprawiania. Na podsumowanie wchodzi się tylko przez walidację wszystkich kroków.
+- Asystent: bez klucza działa tryb `demo` według stałych reguł. Z kluczem `claude-opus-5-5`, `effort: low`, `max_tokens` 4000, bez ponawiania, limit czasu 50 s. Po odmowie modelu API ponawia zapytanie na modelu zastępczym (`fallbacks: 'default'`).
+- Limity: 5 zapytań na 10 minut z adresu IP i `ASSISTANT_DAILY_LIMIT` (domyślnie 50) wywołań modelu dziennie, potem tryb demo. Są w pamięci, osobno dla każdej instancji serwera. Zapisz to w README jako ograniczenie.
+- Prompt injection: odpowiedzi idą jako JSON oznaczony jako dane, ze znakiem `<` zamienionym na kod. E-maile i telefony są usuwane z opisów, wynik jest zwykłym tekstem.
+- Testy uruchamiają dwie kopie strony: bez klucza i z lokalną atrapą API (`tests/fake-claude-api.mjs`). Nadpisują zmienne `ANTHROPIC_*`, więc nie użyją prawdziwego klucza.
 
 ## Wyniki testów (13.12.2026)
 
-| Sprawdzenie                                   | Wynik                                                                                   |
-| --------------------------------------------- | --------------------------------------------------------------------------------------- |
-| ESLint, typecheck, build produkcyjny          | Przechodzą, 18 stron statycznych                                                        |
-| 14 adresów na 6 szerokościach                 | Kod 200, bez poziomego przewijania i błędów konsoli                                     |
-| Odnośniki wewnętrzne i kotwice `/oferta`      | Wszystkie działają                                                                      |
-| Metadane                                      | Każda podstrona ma własny tytuł, opis, adres kanoniczny i obraz                         |
-| Filtr projektów                               | 5 filtrów działa, krawędzie zdjęć zmierzone przy 1, 3 i 4 wynikach                      |
-| Galeria na 6 stronach realizacji              | Enter, strzałka w prawo i Esc działają, focus wraca na zdjęcie                          |
-| 404 i strona błędu                            | Kod 404, strona błędu pokazuje się po wyjątku. Przycisk „Wczytaj ponownie” niekliknięty |
-| Zrzuty podstron                               | Obejrzane na szerokościach kontrolnych                                                  |
-| Testy automatyczne w repozytorium, Lighthouse | Nie wykonano: testy powstaną w 3.5, Lighthouse w 5.3                                    |
-
-Sprawdzenia w przeglądarce zrobiły jednorazowe skrypty, na serwerze deweloperskim. Trzeba je odtworzyć jako testy w zadaniu 3.5.
+| Sprawdzenie                                  | Wynik                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ESLint, typecheck, build produkcyjny         | Przechodzą                                                                            |
+| Testy Playwright                             | 51 przeszło, 18 pominiętych celowo (dotyczą tylko komputera albo tylko telefonu)      |
+| 14 adresów na 6 szerokościach                | W testach: kod 200, bez poziomego przewijania i błędów konsoli                        |
+| Odnośniki, menu, filtr, galeria, 404         | W testach, przechodzą                                                                 |
+| Formularz i asystent na 6 szerokościach      | Bez poziomego przewijania, przyciski i pola min. 48 px, zrzuty obejrzane wybiórczo    |
+| Asystent z prawdziwym modelem                | Nie wykonano: wymaga klucza i zgody na koszt. Sprawdzony tylko tryb demo i atrapa API |
+| Przycisk „Wczytaj ponownie” na stronie błędu | Nie wykonano                                                                          |
+| Lighthouse                                   | Nie wykonano, zadanie 5.3                                                             |
 
 ## Znane problemy
 
 - **P12:** odnośniki w stopce i część odnośników tekstowych mają mniej niż 48 px wysokości. Do sprawdzenia w 4.1.
+- **P13:** filtr telefonów usuwa z opisów też inne ciągi 9–15 cyfr. Świadomy kompromis.
+- **P14:** jakość tekstów prawdziwego modelu jest nieznana. Próba wymaga klucza w `.env.local` i zgody użytkownika, koszt to najwyżej ok. 10 centów za wywołanie.
+- „Wyczyść odpowiedzi” w podsumowaniu działa od razu, bez potwierdzenia. Do oceny w audycie.
+- `CLAUDE.md` nadal podaje, że testy „powstaną w zadaniu 3.5”. Plik zmienia użytkownik.
 - Bez `NEXT_PUBLIC_SITE_URL` mapa strony i adresy kanoniczne wskazują `http://localhost:3000`. Ustaw zmienną przed wdrożeniem.
 - Niezapisane zmiany użytkownika sprzed sesji: `CLAUDE.md` i `.claude/settings.json`. Nie weszły do commita.
 - Pełna lista, także zamkniętych problemów: koniec `TASKS.md`.
