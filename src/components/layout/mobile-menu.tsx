@@ -6,6 +6,24 @@ import { NavLinks } from '@/components/layout/nav-links';
 import { Logo } from '@/components/ui/logo';
 import { site } from '@/data/site';
 
+const iconButton = '-mr-3 flex size-12 items-center justify-center';
+
+/** Both icons share one size, so the button stays put when the menu opens. */
+function MenuIcon({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
 export function MobileMenu() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const close = () => dialogRef.current?.close();
@@ -26,9 +44,10 @@ export function MobileMenu() {
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-haspopup="dialog"
-        className="-mr-3 min-h-12 px-3 font-medium"
+        aria-label="Menu"
+        className={iconButton}
       >
-        Menu
+        <MenuIcon path="M0 5H24M0 12H24M0 19H24" />
       </button>
       <dialog
         ref={dialogRef}
@@ -48,9 +67,10 @@ export function MobileMenu() {
             <button
               type="button"
               onClick={close}
-              className="-mr-3 min-h-12 px-3 font-medium"
+              aria-label="Zamknij menu"
+              className={iconButton}
             >
-              Zamknij
+              <MenuIcon path="M3 3L21 21M21 3L3 21" />
             </button>
           </div>
           <nav aria-label="Menu mobilne" className="mt-auto pt-12">

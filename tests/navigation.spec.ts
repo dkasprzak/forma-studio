@@ -117,6 +117,17 @@ test('mobile menu closes with Escape and returns focus', async ({
   await expect(button).toBeFocused();
 });
 
+test('mobile menu closes with its button', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The menu exists on small screens only');
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Menu' });
+  await button.click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await menu.getByRole('button', { name: 'Zamknij menu' }).click();
+  await expect(menu).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
 test('unknown address shows the 404 page with a way back', async ({ page }) => {
   const response = await page.goto('/nie-ma-takiej-strony');
   expect(response?.status()).toBe(404);

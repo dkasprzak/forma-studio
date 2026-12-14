@@ -15,7 +15,7 @@ export function SiteHeader() {
         >
           <Logo className="h-8 w-auto lg:h-10" />
         </Link>
-        <div className="flex items-center gap-2 md:gap-7 lg:gap-11">
+        <div className="flex items-center gap-1 md:gap-7 lg:gap-11">
           <nav aria-label="Główna" className="hidden md:block">
             <NavLinks className="flex gap-6 lg:gap-11" linkClassName="py-3" />
           </nav>

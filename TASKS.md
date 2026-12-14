@@ -11,7 +11,7 @@ Nadrzędna specyfikacja: `PROJECT_SPEC.md` (numery w kolumnie „Spec.” odsył
 | PK1   | Design system i strona główna           | ✅     |
 | PK2   | Wszystkie podstrony                     | ✅     |
 | PK3   | Formularz konsultacji i asystent AI     | ✅     |
-| PK4   | Audyt wizualny i dwie iteracje poprawek | ⏸      |
+| PK4   | Audyt wizualny i dwie iteracje poprawek | ✅     |
 
 Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono, użyte skille, zrzuty, problemy, następny etap.
 
@@ -60,11 +60,12 @@ Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono,
 
 ## Etap 4. Audyt wizualny → PK4
 
-| ID  | Zadanie                           | Spec. | Zależy od | Skill / narzędzie | Kryterium akceptacji                     | Status |
-| --- | --------------------------------- | ----- | --------- | ----------------- | ---------------------------------------- | ------ |
-| 4.1 | Zrzuty i `VISUAL_AUDIT.md`        | 21    | PK3       | Playwright        | Ocena na podstawie obrazu, nie kodu      | ✅     |
-| 4.2 | Iteracja poprawek 1 i nowe zrzuty | 22    | 4.1       | Impeccable        | Porównanie przed i po                    | ✅     |
-| 4.3 | Iteracja poprawek 2 i nowe zrzuty | 22    | 4.2       | Impeccable        | Porównanie przed i po, funkcje bez zmian | ✅     |
+| ID  | Zadanie                                                             | Spec.  | Zależy od | Skill / narzędzie | Kryterium akceptacji                                                    | Status |
+| --- | ------------------------------------------------------------------- | ------ | --------- | ----------------- | ----------------------------------------------------------------------- | ------ |
+| 4.1 | Zrzuty i `VISUAL_AUDIT.md`                                          | 21     | PK3       | Playwright        | Ocena na podstawie obrazu, nie kodu                                     | ✅     |
+| 4.2 | Iteracja poprawek 1 i nowe zrzuty                                   | 22     | 4.1       | Impeccable        | Porównanie przed i po                                                   | ✅     |
+| 4.3 | Iteracja poprawek 2 i nowe zrzuty                                   | 22     | 4.2       | Impeccable        | Porównanie przed i po, funkcje bez zmian                                | ✅     |
+| 4.4 | Ikona menu mobilnego po uwadze użytkownika, „Konsultacja” obok menu | 11, 18 | 4.3       | Playwright        | Cele 48 px, klawiatura i nazwy dla czytników działają, zrzuty obejrzane | ✅     |
 
 ## Etap 5. Zamknięcie
 
