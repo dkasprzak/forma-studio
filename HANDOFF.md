@@ -8,10 +8,10 @@ Wszystkie zadania z `TASKS.md` (etapy 1–5) są ukończone, punkty kontrolne PK
 
 ## Następne zadanie
 
-Plan nie ma kolejnych zadań. Dalszy krok wybiera użytkownik:
+Brak. Plan jest zrealizowany, a użytkownik zdecydował 14.12.2026:
 
-1. **Wdrożenie na Vercel** (wymaga zgody). Pierwszy krok: ustalić docelowy adres i ustawić `NEXT_PUBLIC_SITE_URL` przed buildem. Instrukcja jest w `README.md`.
-2. **Próba asystenta z prawdziwym modelem** (P14, wymaga zgody na koszt). Pierwszy krok: użytkownik wpisuje `ANTHROPIC_API_KEY` do `.env.local`.
+- **Asystent zostaje w trybie demo.** To projekt do portfolio, klucz API nie będzie podłączany. Nie proponuj próby z prawdziwym modelem.
+- **Wdrożenia na Vercel na razie nie ma.** Wróć do tematu tylko na polecenie użytkownika. Instrukcja jest w `README.md`.
 
 **Pytanie do użytkownika:** w hero jest „Porozmawiajmy o projekcie”, w zakończeniu strony „Opowiedz nam o inwestycji”. Oba odnośniki prowadzą do formularza. `BRAND_VOICE.md` chce jednej nazwy, specyfikacja podaje obie, więc zostały obie.
 
@@ -87,7 +87,7 @@ Nic.
 | Zrzuty po redakcji                                        | Strona główna, `/studio`, `/oferta`, `/proces`, `/konsultacja`, „Apartament 07” na 6 szerokościach, w większości pomniejszone. Kroki formularza na 390 px. `artifacts/screenshots/etap5-teksty` |
 | Nagłówek i menu po zmianie ikony                          | Obejrzane na 320, 375, 390, 768, 1024, 1440 i 1920 px, bez przewijania w bok także na 320 px                                                                                                    |
 | Detektor Impeccable                                       | Bez uwag w etapie 4, w etapie 5 nie powtarzano                                                                                                                                                  |
-| Asystent z prawdziwym modelem                             | Nie wykonano: wymaga klucza i zgody na koszt. Sprawdzony tylko tryb demo i atrapa API                                                                                                           |
+| Asystent z prawdziwym modelem                             | Nie wykonano, decyzja użytkownika: zostaje tryb demo. Sprawdzony tylko tryb demo i atrapa API                                                                                                   |
 | Strona błędu i przycisk „Wczytaj ponownie”                | Nie wykonano                                                                                                                                                                                    |
 | Lighthouse 13.8, 9 podstron, lokalnie, po jednym pomiarze | Telefon: wydajność 95–100, reszta 100. Komputer: 100 wszędzie                                                                                                                                   |
 | Wdrożenie na Vercel                                       | Nie wykonano                                                                                                                                                                                    |
@@ -96,6 +96,6 @@ Nic.
 
 - **Duże zdjęcia otwierające** są lekko nieostre na telefonach i tabletach o wysokiej rozdzielczości. Pliki mają ok. 2048 px, nowe wymagają płatnego generowania i zgody.
 - **P13:** filtr telefonów usuwa z opisów też inne ciągi 9–15 cyfr. Świadomy kompromis.
-- **P14:** jakość tekstów prawdziwego modelu jest nieznana. Próba wymaga klucza w `.env.local` i zgody użytkownika, koszt to najwyżej ok. 10 centów za wywołanie.
+- **P14:** integracja z modelem jest sprawdzona tylko na atrapie API. Zamknięte decyzją użytkownika: strona działa w trybie demo.
 - Bez `NEXT_PUBLIC_SITE_URL` mapa strony i adresy kanoniczne wskazują `http://localhost:3000`. Ustaw zmienną przed wdrożeniem.
 - Pełna lista, także zamkniętych problemów: koniec `TASKS.md`.
