@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Service } from '@/data/services';
+import { coverWidth } from '@/lib/cover-sizes';
 
 /**
  * Wide screens: pointing at or focusing a service changes the photograph.
@@ -26,9 +27,6 @@ export function ServicesOverview({
         <div className="mt-16 hidden lg:grid lg:grid-cols-12 lg:gap-x-6">
           <ul className="col-span-7">
             {services.map((service) => {
-              const shift = `ease-forma block transition-transform duration-300 ${
-                service.id === activeId ? 'translate-x-3' : ''
-              }`;
               return (
                 <li
                   key={service.id}
@@ -38,18 +36,17 @@ export function ServicesOverview({
                     href={`/oferta#${service.id}`}
                     onMouseEnter={() => setActiveId(service.id)}
                     onFocus={() => setActiveId(service.id)}
-                    className="grid grid-cols-[4.5rem_1fr] items-baseline py-6"
+                    className="block py-6"
                   >
-                    <span className="tabular text-lupek">{service.number}</span>
-                    <span>
-                      <span className={`type-item ${shift}`}>
-                        {service.name}
-                      </span>
-                      <span
-                        className={`mt-2 max-w-[46ch] type-note text-lupek ${shift}`}
-                      >
-                        {service.summary}
-                      </span>
+                    <span
+                      className={`block type-item transition-colors duration-300 ease-forma ${
+                        service.id === activeId ? '' : 'text-lupek'
+                      }`}
+                    >
+                      {service.name}
+                    </span>
+                    <span className="mt-2 block max-w-[46ch] type-note text-lupek">
+                      {service.summary}
                     </span>
                   </Link>
                 </li>
@@ -63,7 +60,7 @@ export function ServicesOverview({
                 src={service.photo.src}
                 alt=""
                 fill
-                sizes="(max-width: 1023px) 1px, 32vw"
+                sizes={`(max-width: 1023px) 1px, ${coverWidth(service.photo, 3 / 4, 30)}`}
                 className={`object-cover transition-opacity duration-350 ease-forma ${
                   service.id === activeId ? 'opacity-100' : 'opacity-0'
                 }`}
@@ -80,9 +77,6 @@ export function ServicesOverview({
             >
               <details name="oferta" className="group">
                 <summary className="flex min-h-16 items-center gap-4 py-3">
-                  <span className="w-8 shrink-0 tabular text-lupek">
-                    {service.number}
-                  </span>
                   <span className="grow text-xl leading-snug">
                     {service.name}
                   </span>
@@ -104,7 +98,7 @@ export function ServicesOverview({
                     <p>{service.summary}</p>
                     <Link
                       href={`/oferta#${service.id}`}
-                      className="mt-3 inline-block py-2 font-medium link-line"
+                      className="mt-2 inline-block py-3 font-medium link-line"
                     >
                       Zakres usługi
                     </Link>

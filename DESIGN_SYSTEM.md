@@ -44,7 +44,7 @@ Zasady: zdania zaczynamy wielką literą, bez wersalików w etykietach. Nagłów
 ## Fotografie
 
 - Proporcje: 16:9 (otwarcie), 3:2 (wnętrze, kontekst), 3:4 (detal, pion). Na telefonie otwarcia są kadrowane do 4:5.
-- Każde zdjęcie ma `sizes`, zarezerwowane proporcje i `object-position` dobrany do treści.
+- Każde zdjęcie ma `sizes`, zarezerwowane proporcje i `object-position` dobrany do treści. Poziome zdjęcie w pionowej ramce liczy `sizes` przez `coverWidth()`, inaczej będzie nieostre.
 - Bez filtrów, nakładek i zaokrągleń. Podpis pod zdjęciem, nie na nim.
 
 ## Komponenty
@@ -52,7 +52,7 @@ Zasady: zdania zaczynamy wielką literą, bez wersalików w etykietach. Nagłów
 - **Przycisk główny:** prostokąt w kolorze ziemi, wysokość 52 px, promień 0. Hover: kolor `mech`.
 - **Odnośnik tekstowy:** podkreślenie 1 px w odległości 5 px. Hover: podkreślenie 2 px. Bez strzałek.
 - **Pole formularza:** etykieta nad polem, tło `wapien`, dolna krawędź 1,5 px `lupek`. Focus: krawędź i obrys `mech`. Błąd: krawędź `cegla` i komunikat pod polem.
-- **Wybór (radio, checkbox):** wiersz na całą szerokość z kwadratowym znacznikiem, minimum 48 px.
+- **Wybór (radio, checkbox):** wiersz na całą szerokość, minimum 48 px. Znacznik okrągły przy jednej odpowiedzi, kwadratowy przy wielu.
 - **Focus:** obrys 2 px, odstęp 3 px, zawsze widoczny.
 
 ## Ruch

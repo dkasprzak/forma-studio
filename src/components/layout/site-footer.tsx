@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Logo } from '@/components/ui/logo';
 import { navigation, site } from '@/data/site';
 
-const linkClass = 'block py-1.5 underline-offset-[0.3em] hover:underline';
+const linkClass =
+  'flex min-h-12 items-center underline-offset-[0.3em] hover:underline';
 
 export function SiteFooter() {
   return (

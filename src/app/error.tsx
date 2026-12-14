@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect } from 'react';
-import { buttonBase, ButtonLink } from '@/components/ui/button-link';
+import { buttonBase } from '@/components/ui/button-link';
 import { PageIntro } from '@/components/ui/page-intro';
 
 interface ErrorPageProps {
@@ -30,7 +31,9 @@ export default function ErrorPage({ error, retry }: ErrorPageProps) {
         >
           Wczytaj ponownie
         </button>
-        <ButtonLink href="/">Strona główna</ButtonLink>
+        <Link href="/" className="py-3 font-medium link-line">
+          Strona główna
+        </Link>
       </div>
     </>
   );

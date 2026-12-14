@@ -32,12 +32,20 @@ export default function ProcessPage() {
           >
             <span
               aria-hidden="true"
-              className="col-span-full tabular type-title text-mech md:col-span-1 lg:col-span-2"
+              className="hidden tabular type-title text-mech md:col-span-1 md:block lg:col-span-2"
             >
               {stage.number}
             </span>
             <div className="col-span-full md:col-span-5 lg:col-span-5">
-              <h2 className="type-section">{stage.name}</h2>
+              <h2 className="type-section">
+                <span
+                  aria-hidden="true"
+                  className="mr-4 tabular text-mech md:hidden"
+                >
+                  {stage.number}
+                </span>
+                {stage.name}
+              </h2>
               <div className="mt-6 grid max-w-[56ch] gap-5 lg:mt-8">
                 {stage.description.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -58,7 +66,10 @@ export default function ProcessPage() {
         ))}
       </ol>
 
-      <section aria-labelledby="pause-title" className="bg-wapien">
+      <section
+        aria-labelledby="pause-title"
+        className="mt-8 bg-wapien lg:mt-16"
+      >
         <div className="grid md:grid-cols-2">
           {joint && (
             <Photograph

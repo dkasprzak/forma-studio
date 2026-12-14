@@ -3,7 +3,6 @@ import type { Photo } from '@/types/project';
 
 export interface Service {
   id: string;
-  number: string;
   name: string;
   summary: string;
   scope: readonly string[];
@@ -26,7 +25,6 @@ function photoOf(slug: string, file: string): Photo {
 export const services: readonly Service[] = [
   {
     id: 'architektura-mieszkaniowa',
-    number: '01',
     name: 'Architektura mieszkaniowa',
     summary:
       'Domy jednorodzinne i rezydencje, od analizy działki do nadzoru na budowie.',
@@ -43,7 +41,6 @@ export const services: readonly Service[] = [
   },
   {
     id: 'architektura-komercyjna',
-    number: '02',
     name: 'Architektura komercyjna',
     summary:
       'Pawilony, lokale usługowe, małe biura i pensjonaty. Budynki, które można później podzielić inaczej.',
@@ -60,7 +57,6 @@ export const services: readonly Service[] = [
   },
   {
     id: 'projektowanie-wnetrz',
-    number: '03',
     name: 'Projektowanie wnętrz',
     summary:
       'Mieszkania w kamienicach i wnętrza domów. Układ, światło, zabudowa stolarska i materiały.',
@@ -77,7 +73,6 @@ export const services: readonly Service[] = [
   },
   {
     id: 'przebudowy-i-adaptacje',
-    number: '04',
     name: 'Przebudowy i adaptacje',
     summary:
       'Stodoły, domy z lat 60. i 70., kamienice. Najpierw sprawdzamy, co można zachować.',
@@ -94,7 +89,6 @@ export const services: readonly Service[] = [
   },
   {
     id: 'konsultacje-architektoniczne',
-    number: '05',
     name: 'Konsultacje architektoniczne',
     summary:
       'Pomoc przed zakupem działki, przy wyborze projektu gotowego albo w trakcie budowy.',

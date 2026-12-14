@@ -63,11 +63,11 @@ export function MobileMenu() {
             <Link
               href="/konsultacja"
               onClick={close}
-              className="py-2 link-line"
+              className="py-3 link-line"
             >
               Opowiedz nam o inwestycji
             </Link>
-            <a href={`mailto:${site.email}`} className="py-2 text-porost">
+            <a href={`mailto:${site.email}`} className="py-3 text-porost">
               {site.email}
             </a>
           </div>

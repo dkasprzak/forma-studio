@@ -17,7 +17,7 @@ export function ProcessOverview() {
             </p>
             <Link
               href="/proces"
-              className="mt-6 inline-block py-2 font-medium link-line"
+              className="mt-5 inline-block py-3 font-medium link-line"
             >
               Przebieg współpracy krok po kroku
             </Link>

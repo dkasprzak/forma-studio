@@ -4,6 +4,7 @@ import { PageIntro } from '@/components/ui/page-intro';
 import { Photograph } from '@/components/ui/photograph';
 import { getProject } from '@/data/projects';
 import { services } from '@/data/services';
+import { coverWidth } from '@/lib/cover-sizes';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -34,13 +35,7 @@ export default function OfferPage() {
               className="grid-forma scroll-mt-0 gap-y-8 border-t-2 border-ziemia pt-6 pb-20 lg:pb-32"
             >
               <div className="col-span-full lg:col-span-5">
-                <p aria-hidden="true" className="tabular text-lupek">
-                  {service.number}
-                </p>
-                <h2
-                  id={`${service.id}-title`}
-                  className="mt-3 type-section lg:mt-6"
-                >
+                <h2 id={`${service.id}-title`} className="type-section">
                   {service.name}
                 </h2>
                 <p className="mt-6 max-w-[40ch] type-lead text-lupek">
@@ -63,12 +58,12 @@ export default function OfferPage() {
                 <Photograph
                   photo={service.photo}
                   ratio="aspect-[3/2] md:aspect-[3/4]"
-                  sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 23vw"
+                  sizes={`(max-width: 767px) 92vw, (max-width: 1023px) ${coverWidth(service.photo, 3 / 4, 46)}, ${coverWidth(service.photo, 3 / 4, 23)}`}
                 />
                 {project && (
                   <Link
                     href={`/projekty/${project.slug}`}
-                    className="inline-block py-3 type-note link-line"
+                    className="inline-block py-3.5 type-note link-line"
                   >
                     Projekt: {project.name}
                   </Link>

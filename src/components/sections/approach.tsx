@@ -60,7 +60,7 @@ export function Approach() {
           </dl>
           <Link
             href="/studio"
-            className="mt-12 inline-block py-2 font-medium link-line"
+            className="mt-11 inline-block py-3 font-medium link-line"
           >
             Jak pracujemy
           </Link>

@@ -52,6 +52,17 @@ for (const width of widths) {
       window.scrollTo(0, 0);
     });
     await page.waitForLoadState('networkidle');
+    // A cold image cache can outlast the idle check, so wait for every visible
+    // image. Lazy images in hidden or closed rows never load.
+    await page.waitForFunction(() =>
+      [...document.images].every(
+        (image) => !image.checkVisibility() || image.complete,
+      ),
+    );
+    // Images decode asynchronously, so the first frame after scrolling back can
+    // miss the opening photo. A throwaway full-page shot forces it.
+    await page.screenshot({ fullPage: true });
+    await page.waitForTimeout(300);
     const name = path === '/' ? 'home' : path.slice(1).replaceAll('/', '_');
     await page.screenshot({
       path: `${outDir}/${name}-${width}.jpg`,

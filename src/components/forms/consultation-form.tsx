@@ -12,6 +12,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { FormProvider, useForm } from 'react-hook-form';
 import { InvestorAssistant } from '@/components/ai/investor-assistant';
 import { StepFields } from '@/components/forms/step-fields';
@@ -163,7 +164,7 @@ function ConsultationSteps({
                   )}
                   <li
                     aria-current={isCurrent ? 'step' : undefined}
-                    className={`grid-forma scroll-mt-4 items-start gap-y-3 border-t py-6 last:border-b lg:py-8 ${
+                    className={`relative grid-forma scroll-mt-4 items-start gap-y-3 border-t py-6 last:border-b lg:py-8 ${
                       isCurrent ? 'border-ziemia' : 'border-linia'
                     }`}
                   >
@@ -175,7 +176,7 @@ function ConsultationSteps({
                       >
                         <span
                           aria-hidden="true"
-                          className="mr-5 inline-block w-5 tabular text-lupek"
+                          className="mr-2 inline-block w-5 tabular text-lupek lg:mr-5"
                         >
                           {index + 1}
                         </span>
@@ -325,7 +326,14 @@ function FilledStep({ rows, detailed, stepName, onEdit }: FilledStepProps) {
                 name === 'needs' || name === 'extra' ? 'sm:col-span-2' : ''
               }
             >
-              <dt className="type-note text-lupek">{label}</dt>
+              <dt
+                className={
+                  // The step heading already names its only question.
+                  rows.length === 1 ? 'sr-only' : 'type-note text-lupek'
+                }
+              >
+                {label}
+              </dt>
               <dd
                 className={`max-w-[60ch] wrap-anywhere whitespace-pre-line ${value ? '' : 'text-lupek'}`}
               >
@@ -345,7 +353,7 @@ function FilledStep({ rows, detailed, stepName, onEdit }: FilledStepProps) {
         type="button"
         onClick={onEdit}
         aria-label={`Zmień: ${stepName}`}
-        className={`shrink-0 ${textButton} ${detailed ? '-mt-2' : '-mt-1'}`}
+        className={`absolute top-3.5 right-0 shrink-0 lg:static ${textButton} ${detailed ? 'lg:-mt-2' : 'lg:-mt-1'}`}
       >
         Zmień
       </button>
@@ -359,6 +367,20 @@ interface SummaryProps {
 }
 
 function Summary({ getValues, onStartOver }: SummaryProps) {
+  const [isConfirming, setIsConfirming] = useState(false);
+  const clearRef = useRef<HTMLButtonElement>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+
+  // The focused button disappears, so move focus to the safe choice.
+  useEffect(() => {
+    if (isConfirming) keepRef.current?.focus();
+  }, [isConfirming]);
+
+  const keepAnswers = () => {
+    flushSync(() => setIsConfirming(false));
+    clearRef.current?.focus();
+  };
+
   return (
     <div className="grid max-w-4xl gap-10 pb-6">
       <div className="grid max-w-[60ch] gap-5">
@@ -375,10 +397,46 @@ function Summary({ getValues, onStartOver }: SummaryProps) {
         <CopyButton getText={() => summaryText(getValues())}>
           Skopiuj podsumowanie
         </CopyButton>
-        <button type="button" onClick={onStartOver} className={textButton}>
-          Wyczyść odpowiedzi
-        </button>
+        {!isConfirming && (
+          <button
+            ref={clearRef}
+            type="button"
+            onClick={() => setIsConfirming(true)}
+            className={textButton}
+          >
+            Wyczyść odpowiedzi
+          </button>
+        )}
       </div>
+      {isConfirming && (
+        <div
+          role="group"
+          aria-labelledby="clear-question"
+          className="border-t border-linia pt-6"
+        >
+          <p id="clear-question">
+            Usuniemy wszystkie odpowiedzi i dane kontaktowe. Nie da się ich
+            odzyskać.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <button
+              type="button"
+              onClick={onStartOver}
+              className={`${buttonBase} border-[1.5px] border-ziemia hover:bg-wapien`}
+            >
+              Usuń odpowiedzi
+            </button>
+            <button
+              ref={keepRef}
+              type="button"
+              onClick={keepAnswers}
+              className={textButton}
+            >
+              Zostaw
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

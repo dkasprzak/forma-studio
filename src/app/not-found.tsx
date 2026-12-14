@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/button-link';
 import { PageIntro } from '@/components/ui/page-intro';
 
@@ -15,7 +16,9 @@ export default function NotFound() {
       </PageIntro>
       <div className="shell flex flex-wrap items-center gap-x-8 gap-y-4 pb-32 lg:pb-56">
         <ButtonLink href="/projekty">Zobacz projekty</ButtonLink>
-        <ButtonLink href="/">Strona główna</ButtonLink>
+        <Link href="/" className="py-3 font-medium link-line">
+          Strona główna
+        </Link>
       </div>
     </>
   );

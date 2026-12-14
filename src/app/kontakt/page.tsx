@@ -26,7 +26,7 @@ export default function ContactPage() {
           <dd className="col-span-full lg:col-span-9">
             <a
               href={`mailto:${site.email}`}
-              className="inline-block py-2 text-[clamp(1.25rem,0.2rem+4.4vw,3.75rem)] leading-tight tracking-tight link-line"
+              className="inline-block py-3 text-[clamp(1.25rem,0.2rem+4.4vw,3.75rem)] leading-tight tracking-tight link-line"
             >
               {site.email}
             </a>

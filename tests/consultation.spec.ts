@@ -141,7 +141,15 @@ test('summary can be copied and cleared', async ({ page, context }) => {
   expect(copied).toContain('Lokalizacja: Kościelisko');
   expect(copied).toContain('Orientacyjny budżet: Bez odpowiedzi');
 
-  await page.getByRole('button', { name: 'Wyczyść odpowiedzi' }).click();
+  const clear = page.getByRole('button', { name: 'Wyczyść odpowiedzi' });
+  await clear.click();
+  await page.getByRole('button', { name: 'Zostaw' }).click();
+  await expect(clear).toBeFocused();
+  await expect(page.getByText('Kościelisko', { exact: true })).toBeVisible();
+
+  await clear.click();
+  await expect(page.getByRole('button', { name: 'Zostaw' })).toBeFocused();
+  await page.getByRole('button', { name: 'Usuń odpowiedzi' }).click();
   await expect(heading(page, 'Rodzaj projektu')).toBeFocused();
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
   expect(await page.evaluate(() => sessionStorage.length)).toBe(0);

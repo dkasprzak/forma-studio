@@ -1,19 +1,18 @@
 # Stan projektu
 
-Ostatnia aktualizacja: 13.12.2026, etap 3 ukończony, PK3 czeka na akceptację.
+Ostatnia aktualizacja: 14.12.2026, etap 4 ukończony, PK4 czeka na akceptację.
 
 ## W skrócie
 
-Etapy 1–3 są ukończone. Użytkownik zaakceptował **PK1** i **PK2**. **PK3 (formularz i asystent) przedstawiono, ale użytkownik nie potwierdził go wprost.** Formularz mu się podoba, a jego uwagę o trudnym wejściu do formularza i asystenta uwzględniono. Następny jest etap 4: audyt wizualny, aż do PK4.
+Etapy 1–4 są ukończone. Użytkownik zaakceptował **PK1**, **PK2** i **PK3**. **PK4 (audyt wizualny i dwie iteracje poprawek) przedstawiono, ale użytkownik nie potwierdził go wprost.** Następny jest etap 5: redakcja tekstów, testy końcowe, Lighthouse i README.
 
 ## Następne zadanie
 
-**Najpierw zapytaj o akceptację PK3.** Potem **zadanie 4.1: zrzuty i `VISUAL_AUDIT.md`** (specyfikacja, punkt 21).
+**Najpierw zapytaj o akceptację PK4.** Potem **zadanie 5.1: końcowa redakcja wszystkich tekstów** (specyfikacja, punkt 23, skill `miodkuj`).
 
-1. Uruchom serwer i zrób komplet zrzutów: `node scripts/screenshots.mjs audyt-1`. Skrypt pokazuje tylko pierwszy krok `/konsultacja`. Dalsze kroki są na zrzutach w `artifacts/screenshots/pk3` (katalog poza repozytorium).
-2. Oceń widoki na podstawie obrazu i zapisz wnioski w `VISUAL_AUDIT.md`.
-3. Sprawdź P12 (odnośniki niższe niż 48 px).
-4. Przejdź do 4.2 ze skillem `impeccable`.
+1. Przeczytaj `BRAND_VOICE.md` i punkt 8 specyfikacji. Zbierz teksty z `src/data`, stron w `src/app`, formularza, asystenta (także tryb demo), błędów i metadanych.
+2. Popraw teksty. Testy szukają części z nich po treści, więc przy zmianie zaktualizuj też `tests/`.
+3. Na końcu usuń samotne litery z końców wierszy (A9 w `VISUAL_AUDIT.md`): twarda spacja po „i”, „z”, „o”, „w”, „a”, „u”. Teksty są w `src/data` i bezpośrednio w JSX, sposób trzeba dopiero wybrać.
 
 ## Ukończone
 
@@ -26,6 +25,7 @@ Etapy 1–3 są ukończone. Użytkownik zaakceptował **PK1** i **PK2**. **PK3 (
 - `/konsultacja`: formularz w pięciu krokach (`src/components/forms`, `src/lib/consultation`).
 - Asystent inwestora: `POST /api/asystent` (`src/lib/assistant`) i interfejs (`src/components/ai`).
 - `/polityka-prywatnosci` opisuje formularz i asystenta.
+- Audyt wizualny i dwie iteracje poprawek: `VISUAL_AUDIT.md`. Z 14 problemów poprawiono 13, A9 przeszło do 5.1.
 - Testy Playwright w `tests/`. `corepack pnpm test` najpierw buduje stronę.
 
 ## W toku
@@ -34,7 +34,7 @@ Etapy 1–3 są ukończone. Użytkownik zaakceptował **PK1** i **PK2**. **PK3 (
 
 ## Nie istnieje
 
-`VISUAL_AUDIT.md`, `README.md`.
+`README.md`.
 
 ## Najważniejsze decyzje
 
@@ -49,8 +49,14 @@ Etapy 1–3 są ukończone. Użytkownik zaakceptował **PK1** i **PK2**. **PK3 (
 - **Repozytorium Git** założone 13.12.2026, gałąź `main`, remote `origin` na GitHubie. Zrzuty z `artifacts/` są poza repozytorium.
 - **Nagłówek nie jest przyklejony.** Na końcu każdej strony jest nawigacja w stopce.
 
+- **Numery tylko przy etapach procesu.** Usługi nie mają kolejności, więc nie mają numerów. Aktywną usługę na stronie głównej wyróżnia kolor, nie przesunięcie.
+- **Poziome zdjęcie w pionowej ramce** liczy `sizes` przez `coverWidth()` (`src/lib/cover-sizes.ts`). Bez tego jest nieostre.
+- **Zrzuty:** strony robi `scripts/screenshots.mjs`, a kroki formularza, menu, galerię, 404 i pomiar celów dotykowych `scripts/screenshots-states.mjs` (te same zmienne, argumenty: etykieta i szerokości). Pierwszy skrypt robi próbny zrzut całej strony, bo bez niego pierwsze zdjęcie bywa puste. To wada zrzutu, nie strony.
+
 ### Formularz i asystent
 
+- **Znaczniki:** okrągłe przy jednej odpowiedzi, kwadratowe przy wielu.
+- **„Wyczyść odpowiedzi” prosi o potwierdzenie** w miejscu przycisku, focus trafia na „Zostaw”.
 - **Lista kroków jest formularzem.** Otwarty wiersz ma pola, wypełnione mają „Zmień”, a w kroku 5 cała lista staje się podsumowaniem.
 - **Asystent jest przed krokiem „Kontakt”**, w wierszu bez numeru. Decyzja użytkownika: nie trzeba podawać danych, żeby dostać brief. Edycja kroków 1–3 zamyka asystenta, więc wynik zawsze pasuje do odpowiedzi.
 - **Przycisk „Konsultacja” w nagłówku** na każdej szerokości. Pięć pozycji menu ze specyfikacji zostało bez zmian.
@@ -61,26 +67,26 @@ Etapy 1–3 są ukończone. Użytkownik zaakceptował **PK1** i **PK2**. **PK3 (
 - Prompt injection: odpowiedzi idą jako JSON oznaczony jako dane, ze znakiem `<` zamienionym na kod. E-maile i telefony są usuwane z opisów, wynik jest zwykłym tekstem.
 - Testy uruchamiają dwie kopie strony: bez klucza i z lokalną atrapą API (`tests/fake-claude-api.mjs`). Nadpisują zmienne `ANTHROPIC_*`, więc nie użyją prawdziwego klucza.
 
-## Wyniki testów (13.12.2026)
+## Wyniki testów (14.12.2026)
 
-| Sprawdzenie                                  | Wynik                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------- |
-| ESLint, typecheck, build produkcyjny         | Przechodzą                                                                            |
-| Testy Playwright                             | 51 przeszło, 18 pominiętych celowo (dotyczą tylko komputera albo tylko telefonu)      |
-| 14 adresów na 6 szerokościach                | W testach: kod 200, bez poziomego przewijania i błędów konsoli                        |
-| Odnośniki, menu, filtr, galeria, 404         | W testach, przechodzą                                                                 |
-| Formularz i asystent na 6 szerokościach      | Bez poziomego przewijania, przyciski i pola min. 48 px, zrzuty obejrzane wybiórczo    |
-| Asystent z prawdziwym modelem                | Nie wykonano: wymaga klucza i zgody na koszt. Sprawdzony tylko tryb demo i atrapa API |
-| Przycisk „Wczytaj ponownie” na stronie błędu | Nie wykonano                                                                          |
-| Lighthouse                                   | Nie wykonano, zadanie 5.3                                                             |
+| Sprawdzenie                                    | Wynik                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| ESLint, typecheck, Prettier, build produkcyjny | Przechodzą                                                                                                                |
+| Testy Playwright                               | 51 przeszło, 18 pominiętych celowo (dotyczą tylko komputera albo tylko telefonu)                                          |
+| 14 adresów na 6 szerokościach                  | W testach: kod 200, bez poziomego przewijania i błędów konsoli                                                            |
+| Cele dotykowe (odnośniki i przyciski)          | Min. 48 px na 10 adresach i 6 szerokościach. Pomiar nie obejmuje otwartego menu, galerii i dalszych kroków formularza     |
+| Ostrość zdjęć po poprawkach                    | Zmierzona na `/`, `/oferta` i `/studio`. Powiększane są tylko duże zdjęcia otwierające na ekranach 2x i 3x (do 1,42 raza) |
+| Zrzuty                                         | 390 i 1440 px obejrzane dokładnie, 375, 768, 1024 i 1920 px wybiórczo                                                     |
+| Detektor Impeccable                            | Bez uwag                                                                                                                  |
+| Asystent z prawdziwym modelem                  | Nie wykonano: wymaga klucza i zgody na koszt. Sprawdzony tylko tryb demo i atrapa API                                     |
+| Strona błędu i przycisk „Wczytaj ponownie”     | Nie wykonano                                                                                                              |
+| Lighthouse                                     | Nie wykonano, zadanie 5.3                                                                                                 |
 
 ## Znane problemy
 
-- **P12:** odnośniki w stopce i część odnośników tekstowych mają mniej niż 48 px wysokości. Do sprawdzenia w 4.1.
+- **A9:** pojedyncze litery zostają na końcach wierszy. Do zrobienia w 5.1.
+- **Duże zdjęcia otwierające** są lekko nieostre na telefonach i tabletach o wysokiej rozdzielczości. Pliki mają ok. 2048 px, nowe wymagają płatnego generowania i zgody.
 - **P13:** filtr telefonów usuwa z opisów też inne ciągi 9–15 cyfr. Świadomy kompromis.
 - **P14:** jakość tekstów prawdziwego modelu jest nieznana. Próba wymaga klucza w `.env.local` i zgody użytkownika, koszt to najwyżej ok. 10 centów za wywołanie.
-- „Wyczyść odpowiedzi” w podsumowaniu działa od razu, bez potwierdzenia. Do oceny w audycie.
-- `CLAUDE.md` nadal podaje, że testy „powstaną w zadaniu 3.5”. Plik zmienia użytkownik.
 - Bez `NEXT_PUBLIC_SITE_URL` mapa strony i adresy kanoniczne wskazują `http://localhost:3000`. Ustaw zmienną przed wdrożeniem.
-- Niezapisane zmiany użytkownika sprzed sesji: `CLAUDE.md` i `.claude/settings.json`. Nie weszły do commita.
 - Pełna lista, także zamkniętych problemów: koniec `TASKS.md`.

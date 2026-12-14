@@ -44,7 +44,7 @@ export function SelectedProjects() {
 
         <Link
           href="/projekty"
-          className="inline-block py-2 type-lead link-line"
+          className="inline-block py-3 type-lead link-line"
         >
           Wszystkie projekty
         </Link>

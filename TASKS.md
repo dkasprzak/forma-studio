@@ -2,7 +2,7 @@
 
 Nadrzędna specyfikacja: `PROJECT_SPEC.md` (numery w kolumnie „Spec.” odsyłają do jej punktów). Ten plik aktualizujemy po każdym zadaniu. Bieżący stan i następny krok: `HANDOFF.md`.
 
-**Statusy** (ostatnia weryfikacja w kodzie: 13.12.2026): ✅ gotowe i sprawdzone · 🟡 w toku · ⬜ do zrobienia · ⏸ czeka na akceptację
+**Statusy** (ostatnia weryfikacja w kodzie: 14.12.2026): ✅ gotowe i sprawdzone · 🟡 w toku · ⬜ do zrobienia · ⏸ czeka na akceptację
 
 ## Punkty kontrolne
 
@@ -10,8 +10,8 @@ Nadrzędna specyfikacja: `PROJECT_SPEC.md` (numery w kolumnie „Spec.” odsył
 | ----- | --------------------------------------- | ------ |
 | PK1   | Design system i strona główna           | ✅     |
 | PK2   | Wszystkie podstrony                     | ✅     |
-| PK3   | Formularz konsultacji i asystent AI     | ⏸      |
-| PK4   | Audyt wizualny i dwie iteracje poprawek | ⬜     |
+| PK3   | Formularz konsultacji i asystent AI     | ✅     |
+| PK4   | Audyt wizualny i dwie iteracje poprawek | ⏸      |
 
 Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono, użyte skille, zrzuty, problemy, następny etap.
 
@@ -62,19 +62,19 @@ Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono,
 
 | ID  | Zadanie                           | Spec. | Zależy od | Skill / narzędzie | Kryterium akceptacji                     | Status |
 | --- | --------------------------------- | ----- | --------- | ----------------- | ---------------------------------------- | ------ |
-| 4.1 | Zrzuty i `VISUAL_AUDIT.md`        | 21    | PK3       | Playwright        | Ocena na podstawie obrazu, nie kodu      | ⬜     |
-| 4.2 | Iteracja poprawek 1 i nowe zrzuty | 22    | 4.1       | Impeccable        | Porównanie przed i po                    | ⬜     |
-| 4.3 | Iteracja poprawek 2 i nowe zrzuty | 22    | 4.2       | Impeccable        | Porównanie przed i po, funkcje bez zmian | ⬜     |
+| 4.1 | Zrzuty i `VISUAL_AUDIT.md`        | 21    | PK3       | Playwright        | Ocena na podstawie obrazu, nie kodu      | ✅     |
+| 4.2 | Iteracja poprawek 1 i nowe zrzuty | 22    | 4.1       | Impeccable        | Porównanie przed i po                    | ✅     |
+| 4.3 | Iteracja poprawek 2 i nowe zrzuty | 22    | 4.2       | Impeccable        | Porównanie przed i po, funkcje bez zmian | ✅     |
 
 ## Etap 5. Zamknięcie
 
-| ID  | Zadanie                              | Spec. | Zależy od | Skill / narzędzie | Kryterium akceptacji                        | Status |
-| --- | ------------------------------------ | ----- | --------- | ----------------- | ------------------------------------------- | ------ |
-| 5.1 | Końcowa redakcja wszystkich tekstów  | 23    | PK4       | Miodkuj           | Także błędy, metadane i tryb demonstracyjny | ⬜     |
-| 5.2 | ESLint, typecheck, Playwright, build | 24    | 5.1       | –                 | Wszystko przechodzi                         | ⬜     |
-| 5.3 | Lighthouse                           | 19    | 5.2       | Lighthouse        | Wyniki zmierzone; cel 90 / 95 / 95 / 95     | ⬜     |
-| 5.4 | `README.md`, `.env.example`          | 25    | 5.3       | –                 | Komplet punktów ze specyfikacji             | 🟡     |
-| 5.5 | Podsumowanie końcowe                 | 28    | 5.4       | –                 | Tylko fakty potwierdzone testami            | ⬜     |
+| ID  | Zadanie                              | Spec. | Zależy od | Skill / narzędzie | Kryterium akceptacji                                                                     | Status |
+| --- | ------------------------------------ | ----- | --------- | ----------------- | ---------------------------------------------------------------------------------------- | ------ |
+| 5.1 | Końcowa redakcja wszystkich tekstów  | 23    | PK4       | Miodkuj           | Także błędy, metadane, tryb demonstracyjny i twarde spacje po pojedynczych literach (A9) | ⬜     |
+| 5.2 | ESLint, typecheck, Playwright, build | 24    | 5.1       | –                 | Wszystko przechodzi                                                                      | ⬜     |
+| 5.3 | Lighthouse                           | 19    | 5.2       | Lighthouse        | Wyniki zmierzone; cel 90 / 95 / 95 / 95                                                  | ⬜     |
+| 5.4 | `README.md`, `.env.example`          | 25    | 5.3       | –                 | Komplet punktów ze specyfikacji                                                          | 🟡     |
+| 5.5 | Podsumowanie końcowe                 | 28    | 5.4       | –                 | Tylko fakty potwierdzone testami                                                         | ⬜     |
 
 ## Ustalenia, które obowiązują dalej
 
@@ -100,7 +100,7 @@ Poza tymi punktami praca się nie zatrzymuje. Przy każdym punkcie: co zrobiono,
 | P10 | `/projekty`: siatka miała przesunięcia w pionie, które użytkownik odrzucił na stronie głównej       | Zamknięte, krawędzie zmierzone dla wszystkich filtrów                                                                                                                            |
 | P9  | Sześć podstron zwracało 404                                                                         | Zamknięte, 14 adresów odpowiada kodem 200                                                                                                                                        |
 | P11 | Galerie realizacji: samotne zdjęcia i nierówne krawędzie                                            | Zamknięte, detale przeniesione do sekcji „Materiały”, reszta w pełnych rzędach                                                                                                   |
-| P12 | Odnośniki w stopce i część odnośników tekstowych mają mniej niż 48 px wysokości                     | Do sprawdzenia w 4.1                                                                                                                                                             |
+| P12 | Odnośniki w stopce i część odnośników tekstowych mają mniej niż 48 px wysokości                     | Zamknięte: wszystkie mają min. 48 px, zmierzone na 6 szerokościach                                                                                                               |
 | P13 | Filtr telefonów w opisach usuwa też inne ciągi 9–15 cyfr, na przykład datę zapisaną tuż obok liczby | Świadomy kompromis na rzecz prywatności                                                                                                                                          |
 | P14 | Asystent z prawdziwym modelem nie był uruchamiany, tylko z lokalną atrapą API                       | Wymaga klucza i zgody na koszt                                                                                                                                                   |
 | P15 | Wejście do formularza i asystenta było trudne do znalezienia (uwaga użytkownika)                    | Zamknięte: przycisk „Konsultacja” w nagłówku, asystent dostępny po trzech krokach bez danych kontaktowych, zapowiedziany na początku formularza, w sekcji kontaktowej i w stopce |

@@ -29,7 +29,7 @@ export function Hero() {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <div className="absolute inset-x-0 top-0 shell pt-24 lg:pt-[clamp(7.5rem,17svh,12rem)]">
+        <div className="absolute inset-x-0 top-0 shell pt-24 md:pt-30 lg:pt-[clamp(7.5rem,17svh,12rem)]">
           <h1 id="hero-title" className="type-display">
             Architektura
             <br />
@@ -52,10 +52,10 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <p className="col-span-full self-end type-note md:col-span-2 md:row-start-1 lg:col-span-4">
+        <p className="col-span-full self-end type-note md:col-span-2 md:row-start-1 md:mt-[calc(5svh+1.5rem)] lg:col-span-4 lg:mt-[calc(11svh+1.5rem)]">
           <Link
             href={`/projekty/${project.slug}`}
-            className="font-medium link-line"
+            className="-my-3.5 inline-block py-3.5 font-medium link-line"
           >
             {project.name}
           </Link>

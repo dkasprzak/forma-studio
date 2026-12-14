@@ -59,16 +59,16 @@ export default function StudioPage() {
         aria-labelledby="samples-title"
         className="shell grid-forma gap-y-10 py-24 lg:py-44"
       >
-        <figure className="photo-reveal order-last col-span-full lg:order-none lg:col-span-8">
+        <figure className="photo-reveal order-last col-span-full lg:order-none lg:col-span-7">
           <Photograph
             photo={studioPhotos.samples}
-            sizes="(max-width: 1023px) 92vw, 62vw"
+            sizes="(max-width: 1023px) 92vw, 54vw"
           />
           <figcaption className="mt-3 type-note text-lupek">
             {studioPhotos.samples.caption}
           </figcaption>
         </figure>
-        <div className="col-span-full lg:col-span-4">
+        <div className="col-span-full lg:col-span-4 lg:col-start-9">
           <h2 id="samples-title" className="type-section">
             {samples.title}
           </h2>

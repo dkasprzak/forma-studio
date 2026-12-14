@@ -110,7 +110,7 @@ interface ChoiceFieldProps {
   hideLegend?: boolean;
 }
 
-/** Full-width rows with a square marker: radio buttons or checkboxes. */
+/** Full-width rows: round markers for one answer, square ones for many. */
 export function ChoiceField({
   name,
   legend,
@@ -145,7 +145,7 @@ export function ChoiceField({
               {...inputProps}
               type={multiple ? 'checkbox' : 'radio'}
               value={value}
-              className={markerClass}
+              className={`${markerClass} ${multiple ? '' : 'rounded-full'}`}
             />
             {label}
           </label>
