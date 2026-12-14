@@ -83,7 +83,7 @@ export function GalleryProvider({
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between px-3 py-2 md:px-6">
               <p className="px-3 tabular">
-                {index + 1} z {photos.length}
+                {index + 1} z {photos.length}
               </p>
               <button
                 type="button"

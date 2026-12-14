@@ -19,8 +19,8 @@ export default function ProjectsPage() {
     <>
       <PageIntro title="Projekty">
         <p>
-          Domy, wnętrza, pawilon i stodoła. Przy każdym projekcie opisujemy, co
-          zastaliśmy na miejscu i jak wpłynęło to na budynek.
+          Domy, wnętrza, pawilon i stodoła. Przy każdym projekcie opisujemy, co
+          zastaliśmy na miejscu i jak to wpłynęło na budynek.
         </p>
       </PageIntro>
       <Suspense fallback={<ProjectGrid />}>

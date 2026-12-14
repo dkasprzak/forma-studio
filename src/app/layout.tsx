@@ -26,11 +26,11 @@ const kurier = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'FORMA Studio. Architektura i wnętrza w Małopolsce',
+    default: 'FORMA Studio. Architektura i wnętrza w Małopolsce',
     template: '%s | FORMA Studio',
   },
   description:
-    'Projekt koncepcyjny pracowni architektonicznej. Domy, wnętrza, budynki usługowe i adaptacje w Małopolsce, na Podhalu i Orawie.',
+    'Projekt koncepcyjny pracowni architektonicznej. Domy, wnętrza, budynki usługowe i adaptacje w Małopolsce, na Podhalu i Orawie.',
 };
 
 export const viewport: Viewport = { themeColor: '#edefeb' };

@@ -14,14 +14,14 @@ export default function ConsultationPage() {
     <>
       <PageIntro title="Konsultacja">
         <p>
-          Odpowiedz na pytania o inwestycji. Po trzech krokach Asystent
-          inwestora przygotuje z nich brief, tematy do rozmowy z architektem i
-          listę dokumentów.
+          Odpowiedz na pytania o inwestycję. Po trzech krokach Asystent
+          inwestora przygotuje brief, tematy do rozmowy z architektem i listę
+          dokumentów.
         </p>
       </PageIntro>
       <noscript>
         <p className="shell pb-12">
-          Formularz wymaga włączonej obsługi JavaScriptu w przeglądarce.
+          Formularz wymaga włączonej obsługi JavaScriptu w przeglądarce.
         </p>
       </noscript>
       <div className="pb-24 lg:pb-44">

@@ -22,45 +22,45 @@ export const projects: readonly Project[] = [
     categories: ['mieszkaniowa'],
     status: 'Ukończony',
     summary:
-      'Dom stoi w poprzek stoku. Od strony drogi widać tylko dach i jedno długie okno.',
-    lead: 'Działka opada o siedem metrów i jest widoczna z całej doliny. Dom miał zmieścić pięcioosobową rodzinę i nie zasłonić łąki sąsiadom.',
+      'Dom stoi w poprzek stoku. Od strony drogi widać tylko dach i jedno długie okno.',
+    lead: 'Działka opada o siedem metrów i jest widoczna z całej doliny. Dom miał zmieścić pięcioosobową rodzinę i nie zasłonić łąki sąsiadom.',
     premise: [
-      'Plan miejscowy wymagał dachu o nachyleniu 45 stopni. Przyjęliśmy ten kąt i usunęliśmy wszystko, co zwykle go komplikuje: okapy, lukarny i wykusze. Została prosta, wydłużona bryła.',
-      'Dolna kondygnacja jest wkopana w stok. Mieści wejście, garaż i pomieszczenia techniczne. Część dzienna jest wyżej i ma jedno okno na całą długość ściany, ustawione na wysokości wzroku osoby siedzącej.',
-      'Taras wycięliśmy w narożniku bryły, zamiast go dostawiać. Dach osłania go od halnego, więc można z niego korzystać także jesienią.',
+      'Plan miejscowy wymagał dachu o nachyleniu 45 stopni. Przyjęliśmy ten kąt i usunęliśmy wszystko, co zwykle go komplikuje: okapy, lukarny i wykusze. Została prosta, wydłużona bryła.',
+      'Dolna kondygnacja jest wkopana w stok. Mieści wejście, garaż i pomieszczenia techniczne. Część dzienna jest wyżej i ma jedno okno na całą długość ściany, ustawione na wysokości wzroku osoby siedzącej.',
+      'Taras wycięliśmy w narożniku bryły, zamiast go dostawiać. Dach osłania go od halnego, więc można z niego korzystać także jesienią.',
     ],
     materialsIntro:
-      'Ściany i dach mają tę samą okładzinę. Modrzew nie był malowany i w ciągu kilku sezonów wyrówna się do srebrnej szarości.',
+      'Ściany i dach mają tę samą okładzinę. Modrzew nie był malowany i w ciągu kilku sezonów wyrówna się do srebrnej szarości.',
     materials: [
       {
         name: 'Modrzew',
-        use: 'deski pionowe na ścianach i dachu, bez powłoki',
+        use: 'deski pionowe na ścianach i dachu, bez powłoki',
       },
       {
         name: 'Beton',
-        use: 'cokół i mur oporowy z odciskiem szalunku z desek',
+        use: 'cokół i mur oporowy z odciskiem szalunku z desek',
       },
-      { name: 'Wełna drzewna', use: 'ocieplenie ścian i połaci' },
-      { name: 'Stal ocynkowana', use: 'balustrada tarasu i obróbki' },
+      { name: 'Wełna drzewna', use: 'ocieplenie ścian i połaci' },
+      { name: 'Stal ocynkowana', use: 'balustrada tarasu i obróbki' },
     ],
     cover: {
       ...WIDE,
       src: '/images/dom-na-zboczu/01-widok-z-laki.webp',
       alt: 'Wydłużony dom z szarego modrzewia na stromej łące, za nim świerki i pasmo gór we mgle.',
-      caption: 'Widok z dolnej części łąki',
+      caption: 'Widok z dolnej części łąki',
       focus: '78% 50%',
     },
     companion: {
       ...PORTRAIT,
       src: '/images/dom-na-zboczu/05-taras.webp',
       alt: 'Zadaszony taras obłożony modrzewiem, z ławką i widokiem na stok oraz góry.',
-      caption: 'Taras wycięty w narożniku bryły',
+      caption: 'Taras wycięty w narożniku bryły',
     },
     detail: {
       ...PORTRAIT,
       src: '/images/dom-na-zboczu/03-cokol.webp',
       alt: 'Narożnik domu: deski modrzewiowe kończą się szczeliną nad betonowym cokołem.',
-      caption: 'Szczelina między deską a cokołem',
+      caption: 'Szczelina między deską a cokołem',
     },
     gallery: [
       {
@@ -96,12 +96,12 @@ export const projects: readonly Project[] = [
         'M540 208H684M612 98V82M1090 154V40M1072 154V70M1140 150V56M940 190V96',
       level: [560, 244],
       description:
-        'Przekrój poprzeczny: dom z dachem 45 stopni wcięty dolną kondygnacją w stok.',
+        'Przekrój poprzeczny: dom z dachem 45 stopni wcięty dolną kondygnacją w stok.',
     },
   },
   {
     slug: 'rezydencja-w-lesie',
-    name: 'Rezydencja w lesie',
+    name: 'Rezydencja w lesie',
     location: 'Małopolska',
     year: 2024,
     area: 342,
@@ -110,21 +110,24 @@ export const projects: readonly Project[] = [
     status: 'Ukończony',
     summary:
       'Dwa parterowe skrzydła między sosnami. Plan powstał po inwentaryzacji drzew.',
-    lead: 'Na działce rosło ponad sto dojrzałych drzew. Zaczęliśmy od ich pomiaru, a dom narysowaliśmy w miejscach, które zostały wolne.',
+    lead: 'Na działce rosło ponad sto dojrzałych drzew. Zaczęliśmy od ich pomiaru, a dom narysowaliśmy w miejscach, które zostały wolne.',
     premise: [
-      'Zamiast jednej dużej bryły są dwa wąskie skrzydła, przesunięte względem siebie zgodnie ze spadkiem terenu. W jednym mieści się część dzienna, w drugim sypialnie.',
-      'Skrzydła łączy przejście pod wspólnym dachem. W jego płycie zostawiliśmy otwór na sosnę, która rosła dokładnie na osi.',
-      'Las daje dużo cienia, dlatego przeszklenia sięgają od posadzki do stropu. Głęboki okap chroni szkło przed deszczem i igłami, a latem ogranicza przegrzewanie w godzinach, gdy słońce dochodzi do elewacji.',
+      'Zamiast jednej dużej bryły są dwa wąskie skrzydła, przesunięte względem siebie zgodnie ze spadkiem terenu. W jednym mieści się część dzienna, w drugim sypialnie.',
+      'Skrzydła łączy przejście pod wspólnym dachem. W jego płycie zostawiliśmy otwór na sosnę, która rosła dokładnie na osi.',
+      'Las daje dużo cienia, dlatego przeszklenia sięgają od posadzki do stropu. Głęboki okap chroni szkło przed deszczem i igłami, a latem ogranicza przegrzewanie w godzinach, gdy słońce dochodzi do elewacji.',
     ],
     materialsIntro:
-      'Piaskowiec pochodzi z okolicy. Beton ma podobną szarość, więc po deszczu oba materiały ciemnieją niemal jednakowo.',
+      'Piaskowiec pochodzi z okolicy. Beton ma podobną szarość, więc po deszczu oba materiały ciemnieją niemal jednakowo.',
     materials: [
-      { name: 'Piaskowiec', use: 'ściany łupane, układane na pełną grubość' },
-      { name: 'Beton', use: 'stropodach i okap, deskowanie z sosny' },
-      { name: 'Stal w kolorze ciemnego brązu', use: 'ramy przeszkleń' },
+      {
+        name: 'Piaskowiec',
+        use: 'ściany z łupanego kamienia, murowane na pełną grubość',
+      },
+      { name: 'Beton', use: 'stropodach i okap, deskowanie z sosny' },
+      { name: 'Stal w kolorze ciemnego brązu', use: 'ramy przeszkleń' },
       {
         name: 'Dąb olejowany',
-        use: 'posadzki w części dziennej i sypialniach',
+        use: 'posadzki w części dziennej i sypialniach',
       },
     ],
     cover: {
@@ -144,14 +147,14 @@ export const projects: readonly Project[] = [
       ...PORTRAIT,
       src: '/images/rezydencja-w-lesie/04-kamien.webp',
       alt: 'Cień gałęzi na łupanym piaskowcu pod betonowym okapem.',
-      caption: 'Piaskowiec i beton przed południem',
+      caption: 'Piaskowiec i beton przed południem',
     },
     gallery: [
       {
         ...WIDE,
         src: '/images/rezydencja-w-lesie/02-salon.webp',
         alt: 'Salon z betonowym sufitem, kamienną ścianą z kominkiem i szkłem od strony lasu.',
-        caption: 'Sufit przechodzi w okap bez zmiany poziomu',
+        caption: 'Sufit przechodzi w okap bez zmiany poziomu',
         placement: 'full',
       },
     ],
@@ -171,7 +174,7 @@ export const projects: readonly Project[] = [
         'M120 266V20M180 268V44M268 272V10M682 276V16M1050 318V30M1110 326V56M1160 332V18M460 204V276M540 204V276M840 240V306',
       level: [420, 276],
       description:
-        'Przekrój podłużny: dwa parterowe skrzydła z głębokimi okapami, przesunięte zgodnie ze spadkiem terenu.',
+        'Przekrój podłużny: dwa parterowe skrzydła z głębokimi okapami, przesunięte zgodnie ze spadkiem terenu.',
     },
   },
   {
@@ -184,43 +187,43 @@ export const projects: readonly Project[] = [
     categories: ['wnetrza'],
     status: 'Ukończony',
     summary:
-      'Mieszkanie w kamienicy z końca XIX wieku. Przywróciliśmy układ pokoi na jednej osi.',
-    lead: 'Po powojennych podziałach z trzech pokoi zrobiło się pięć. Rozebraliśmy późniejsze ściany i odsłoniliśmy oś drzwi, która była tu od początku.',
+      'Mieszkanie w kamienicy z końca XIX wieku. Przywróciliśmy układ pokoi na jednej osi.',
+    lead: 'Po powojennych podziałach z trzech pokoi zrobiło się pięć. Rozebraliśmy późniejsze ściany i odsłoniliśmy oś drzwi, która była tu od początku.',
     premise: [
-      'Układ wrócił do trzech pokoi w amfiladzie. Z wejścia widać okno w ostatnim z nich, dzięki czemu światło dociera w głąb mieszkania.',
-      'Wszystkie sprzęty do przechowywania mieszczą się w jednym dębowym meblu. Biegnie pod oknami jako siedzisko, a na końcu ściany staje się regałem.',
-      'Okna skrzynkowe, skrzydła drzwi i klepka pochodzą z budynku. Stolarkę naprawiliśmy, brakujące klepki uzupełniliśmy dębem z odzysku.',
+      'Układ wrócił do trzech pokoi w amfiladzie. Z wejścia widać okno w ostatnim z nich, dzięki czemu światło dociera w głąb mieszkania.',
+      'Wszystkie schowki mieszczą się w jednym dębowym meblu. Biegnie pod oknami jako siedzisko, a na końcu ściany staje się regałem.',
+      'Okna skrzynkowe, skrzydła drzwi i klepka pochodzą z budynku. Stolarkę naprawiliśmy, brakujące klepki uzupełniliśmy dębem z odzysku.',
     ],
     materialsIntro:
-      'Trzy materiały w całym mieszkaniu. Nowe elementy są proste, żeby nie udawały starych.',
+      'W całym mieszkaniu użyliśmy trzech nowych materiałów. Nowe elementy są proste, żeby nie udawały starych.',
     materials: [
       {
         name: 'Tynk wapienny',
-        use: 'ściany, zacierany ręcznie, barwiony w masie',
+        use: 'ściany, zacierany ręcznie, barwiony w masie',
       },
-      { name: 'Dąb', use: 'zabudowa i uzupełnienia jodełki' },
-      { name: 'Dolomit', use: 'blat ze zlewem i niski stół' },
+      { name: 'Dąb', use: 'zabudowa i uzupełnienia jodełki' },
+      { name: 'Dolomit', use: 'blat ze zlewem i niski stół' },
       { name: 'Mosiądz', use: 'oryginalne klamki po renowacji' },
     ],
     cover: {
       ...LANDSCAPE,
       src: '/images/apartament-07/01-salon.webp',
       alt: 'Wysoki pokój w kamienicy z dębową ławą pod oknami, kamiennym stołem i jasną sofą.',
-      caption: 'Pokój dzienny z ławą pod oknami',
+      caption: 'Pokój dzienny z ławą pod oknami',
       focus: '45% 60%',
     },
     companion: {
       ...PORTRAIT,
       src: '/images/apartament-07/02-kuchnia.webp',
       alt: 'Kuchnia z dębowymi frontami, blatem z szarego dolomitu i jedną półką.',
-      caption: 'Blat i zlew z jednego rodzaju kamienia',
+      caption: 'Blat i zlew z jednego rodzaju kamienia',
     },
     gallery: [
       {
         ...PORTRAIT,
         src: '/images/apartament-07/04-okno.webp',
         alt: 'Dębowa ława dochodząca do głębokiej wnęki okna skrzynkowego.',
-        caption: 'Styk ławy z wnęką okna skrzynkowego',
+        caption: 'Styk ławy z wnęką okna skrzynkowego',
         placement: 'narrow',
       },
       {
@@ -254,18 +257,18 @@ export const projects: readonly Project[] = [
     categories: ['mieszkaniowa'],
     status: 'Ukończony',
     summary:
-      'Mały dom na ośmiu słupach. Żadne drzewo nie zostało wycięte, korzenie są nienaruszone.',
-    lead: 'Właścicielka pracuje zdalnie i chciała mieszkać w lesie, nie obok niego. Wolnego miejsca między świerkami było tyle, ile zajmuje duży pokój.',
+      'Mały dom na ośmiu słupach. Nie wycięliśmy żadnego drzewa i nie naruszyliśmy korzeni.',
+    lead: 'Właścicielka pracuje zdalnie i chciała mieszkać w lesie, nie obok niego. Wolnego miejsca między świerkami było tyle, ile zajmuje duży pokój.',
     premise: [
-      'Dom rośnie w górę, bo na boki nie mógł. Na dole jest kuchnia i łazienka, na piętrze pokój do pracy i spania. Razem 78 metrów kwadratowych na rzucie sześć na siedem i pół metra.',
+      'Dom rośnie w górę, bo na boki nie mógł. Na dole są kuchnia i łazienka, na piętrze pokój do pracy i spania. Razem 78 metrów kwadratowych na rzucie sześć na siedem i pół metra.',
       'Zamiast fundamentu pod całym budynkiem jest osiem punktowych stóp. Miejsce każdej wyznaczyliśmy po ręcznym odsłonięciu korzeni. Woda opadowa nadal wsiąka pod domem.',
-      'Elementy ścian przyjechały gotowe i zostały złożone bez dźwigu. Wjazd ciężkiego sprzętu wymagałby wycinki, której chcieliśmy uniknąć.',
+      'Elementy ścian przyjechały gotowe i zostały złożone bez dźwigu. Wjazd ciężkiego sprzętu wymagałby wycinki, której chcieliśmy uniknąć.',
     ],
     materialsIntro:
-      'Z zewnątrz dom jest czarny, żeby nie odcinał się od pni. W środku jest z jasnego świerku.',
+      'Z zewnątrz dom jest czarny, żeby nie odcinał się od pni. W środku jest z jasnego świerku.',
     materials: [
-      { name: 'Świerk barwiony na czarno', use: 'elewacja z desek pionowych' },
-      { name: 'Świerk naturalny', use: 'ściany, sufity i stała zabudowa' },
+      { name: 'Świerk barwiony na czarno', use: 'elewacja z desek pionowych' },
+      { name: 'Świerk naturalny', use: 'ściany, sufity i stała zabudowa' },
       { name: 'Stal ocynkowana', use: 'osiem słupów na stopach betonowych' },
       { name: 'Blacha na rąbek', use: 'dach jednospadowy' },
     ],
@@ -325,18 +328,18 @@ export const projects: readonly Project[] = [
     categories: ['komercyjna', 'wnetrza'],
     status: 'Ukończony',
     summary:
-      'Kawiarnia i sala wystawowa rzemiosła pod jednym dachem. Konstrukcja jest zarazem elewacją.',
-    lead: 'Inwestor potrzebował dwóch niezależnych lokali i budynku, który da się później podzielić inaczej. Parter miał być otwarty na plac także poza godzinami pracy.',
+      'Kawiarnia i sala wystawowa rzemiosła pod jednym dachem. Konstrukcja jest zarazem elewacją.',
+    lead: 'Inwestor potrzebował dwóch niezależnych lokali i budynku, który da się później podzielić inaczej. Parter miał być otwarty na plac także poza godzinami pracy.',
     premise: [
-      'Pawilon opiera się na słupach z drewna klejonego ustawionych co 2,4 metra. Ściany wewnętrzne niczego nie podtrzymują, więc można je przesunąć bez zmian w konstrukcji.',
-      'Szkło jest cofnięte o dwa metry względem słupów. Powstał podcień, w którym można usiąść podczas deszczu, nawet gdy lokale są zamknięte.',
-      'Plac przed budynkiem ma tę samą posadzkę co wnętrze. Zamiast miejsc postojowych od frontu posadzono brzozy, a parking znalazł się z boku działki.',
+      'Pawilon opiera się na słupach z drewna klejonego ustawionych co 2,4 metra. Ściany wewnętrzne niczego nie podtrzymują, więc można je przesunąć bez zmian w konstrukcji.',
+      'Szkło jest cofnięte o dwa metry względem słupów. Powstał podcień, w którym można usiąść podczas deszczu, nawet gdy lokale są zamknięte.',
+      'Plac przed budynkiem ma tę samą posadzkę co wnętrze. Od frontu zamiast miejsc postojowych rosną brzozy, a parking jest z boku działki.',
     ],
     materialsIntro:
-      'Widoczne drewno jest konstrukcją, a nie okładziną. Złącza stalowe ukryliśmy wewnątrz słupów ze względu na ogień i wygląd.',
+      'Widoczne drewno jest konstrukcją, a nie okładziną. Złącza stalowe ukryliśmy wewnątrz słupów ze względu na ogień i wygląd.',
     materials: [
-      { name: 'Drewno klejone świerkowe', use: 'słupy i belki' },
-      { name: 'Beton płukany', use: 'plac, podcień i lada' },
+      { name: 'Drewno klejone świerkowe', use: 'słupy i belki' },
+      { name: 'Beton płukany', use: 'plac, podcień i lada' },
       { name: 'Szkło', use: 'ściany zewnętrzne na całą wysokość' },
       { name: 'Blacha powlekana', use: 'krawędź dachu' },
     ],
@@ -351,7 +354,7 @@ export const projects: readonly Project[] = [
       ...PORTRAIT,
       src: '/images/pawilon-uslugowy/03-wezel.webp',
       alt: 'Połączenie drewnianego słupa z belką pod wąską krawędzią dachu.',
-      caption: 'Połączenie słupa z belką',
+      caption: 'Połączenie słupa z belką',
     },
     gallery: [
       {
@@ -383,7 +386,7 @@ export const projects: readonly Project[] = [
         'M452 206V314M512 206V314M572 206V314M632 206V314M692 206V314M752 206V314M812 206V314M120 322V90M150 322V112M196 322V76M1010 323V96M1054 324V120',
       level: [560, 314],
       description:
-        'Przekrój podłużny: parterowy pawilon na regularnej siatce słupów, z podcieniem od strony placu.',
+        'Przekrój podłużny: parterowy pawilon na regularnej siatce słupów, z podcieniem od strony placu.',
     },
   },
   {
@@ -396,29 +399,29 @@ export const projects: readonly Project[] = [
     categories: ['adaptacje', 'mieszkaniowa'],
     status: 'Ukończony',
     summary:
-      'Dom w kamiennej stodole. Nowe ściany stoją obok starych i nigdzie ich nie dotykają.',
-    lead: 'Stodoła miała zdrową więźbę i przesiąknięte wilgocią mury. Inwestorzy chcieli w niej zamieszkać tak, żeby nadal było widać, czym była.',
+      'Dom w kamiennej stodole. Nowe ściany stoją obok starych i nigdzie ich nie dotykają.',
+    lead: 'Stodoła miała zdrową więźbę i przesiąknięte wilgocią mury. Inwestorzy chcieli w niej zamieszkać tak, żeby nadal było widać, czym była.',
     premise: [
-      'Sypialnie, łazienkę i kuchnię zebraliśmy w jesionowej skrzyni wstawionej do środka. Ma własną konstrukcję i ogrzewanie. Resztę zajmuje izba dzienna otwarta aż po kalenicę.',
-      'Dawny wjazd dla wozów jest teraz największym oknem. Drewniane okiennice składają się na boki, a zimą zamyka się je na noc.',
-      'Mury osuszyliśmy i wyspoinowaliśmy zaprawą wapienną. Cement zatrzymałby wilgoć w kamieniu. Trzy z jedenastu wiązarów wymagały naprawy, pozostałe tylko oczyszczono.',
+      'Sypialnie, łazienkę i kuchnię zebraliśmy w jesionowej skrzyni wstawionej do środka. Ma własną konstrukcję i ogrzewanie. Resztę zajmuje izba dzienna otwarta aż po kalenicę.',
+      'Dawny wjazd dla wozów jest teraz największym oknem. Drewniane okiennice składają się na boki, a zimą zamyka się je na noc.',
+      'Mury osuszyliśmy i wyspoinowaliśmy zaprawą wapienną. Cement zatrzymałby wilgoć w kamieniu. Trzy z jedenastu wiązarów wymagały naprawy, pozostałe tylko oczyściliśmy.',
     ],
     materialsIntro:
-      'Łatwo odróżnić, co jest stare, a co nowe. Kamień i ciemne drewno były tu wcześniej, jasny jesion i beton dodaliśmy my.',
+      'Łatwo odróżnić, co jest stare, a co nowe. Kamień i ciemne drewno były tu wcześniej, jasny jesion i beton dodaliśmy my.',
     materials: [
       { name: 'Piaskowiec', use: 'istniejące mury, nowe spoiny wapienne' },
-      { name: 'Drewno istniejące', use: 'więźba i deskowanie po oczyszczeniu' },
+      { name: 'Drewno istniejące', use: 'więźba i deskowanie po oczyszczeniu' },
       {
         name: 'Sklejka jesionowa',
-        use: 'wstawiona skrzynia, schody i zabudowa',
+        use: 'wstawiona skrzynia, schody i zabudowa',
       },
-      { name: 'Dachówka płaska', use: 'nowe pokrycie w grafitowym kolorze' },
+      { name: 'Dachówka płaska', use: 'nowe pokrycie w grafitowym kolorze' },
     ],
     cover: {
       ...LANDSCAPE,
       src: '/images/adaptacja-starej-stodoly/01-od-strony-sadu.webp',
       alt: 'Kamienna stodoła z ciemnym drewnem i dużym przeszkleniem w miejscu dawnych wrót.',
-      caption: 'Przeszklenie w miejscu dawnych wrót',
+      caption: 'Przeszklenie w miejscu dawnych wrót',
       focus: '55% 65%',
     },
     companion: {
@@ -431,7 +434,7 @@ export const projects: readonly Project[] = [
       ...PORTRAIT,
       src: '/images/adaptacja-starej-stodoly/04-styk.webp',
       alt: 'Narożnik, w którym spotykają się kamień, stare deski i nowa rama okienna.',
-      caption: 'Kamień, stare deski i nowa rama okna',
+      caption: 'Kamień, stare deski i nowa rama okna',
     },
     gallery: [
       {
@@ -456,7 +459,7 @@ export const projects: readonly Project[] = [
         'M500 148H700M600 52V148M540 110L600 148L660 110M486 324V236H590V324M150 332V214M150 250L118 206M150 238L184 196M150 222L136 180',
       level: [470, 324],
       description:
-        'Przekrój poprzeczny: nowa skrzynia stoi wewnątrz dawnej stodoły i nie dotyka jej murów.',
+        'Przekrój poprzeczny: nowa skrzynia stoi wewnątrz dawnej stodoły i nie dotyka jej murów.',
     },
   },
 ];

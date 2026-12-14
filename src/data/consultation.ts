@@ -6,19 +6,19 @@ export const consultationSteps = [
   },
   {
     name: 'Inwestycja',
-    text: 'Lokalizacja, powierzchnia, działka, orientacyjny budżet i termin.',
+    text: 'Lokalizacja, powierzchnia, działka, orientacyjny budżet i termin.',
   },
   {
     name: 'Preferencje',
-    text: 'Kto będzie korzystał z budynku, czego potrzebuje i jakie materiały lubi.',
+    text: 'Kto będzie korzystał z budynku, czego potrzebuje i jakie materiały lubi.',
   },
   {
     name: 'Kontakt',
-    text: 'Imię i nazwisko, e-mail, a jeśli chcesz, także telefon.',
+    text: 'Imię i nazwisko, e-mail, a jeśli chcesz, także telefon.',
   },
   {
     name: 'Podsumowanie',
-    text: 'Wszystkie odpowiedzi na jednej stronie. Możesz je poprawić i skopiować.',
+    text: 'Wszystkie odpowiedzi na jednej stronie. Możesz je poprawić i skopiować.',
   },
 ] as const;
 
@@ -32,7 +32,7 @@ export const projectTypes = {
 
 export const plotOptions = {
   owned: 'Tak, już mam',
-  buying: 'Jestem w trakcie zakupu',
+  buying: 'Jestem w trakcie zakupu',
   searching: 'Jeszcze szukam',
   notNeeded: 'Ten projekt tego nie wymaga',
 } as const;
@@ -47,10 +47,10 @@ export const budgetOptions = {
 } as const;
 
 export const timelineOptions = {
-  halfYear: 'W ciągu pół roku',
-  year: 'W ciągu roku',
+  halfYear: 'W ciągu pół roku',
+  year: 'W ciągu roku',
   later: 'Za rok lub później',
-  open: 'Termin jest otwarty',
+  open: 'Bez konkretnego terminu',
 } as const;
 
 export const styleOptions = {
@@ -66,14 +66,14 @@ export const materialOptions = {
   brick: 'Cegła',
   concrete: 'Beton',
   plaster: 'Tynk',
-  metal: 'Stal i blacha',
+  metal: 'Stal i blacha',
 } as const;
 
 /** Field names as shown next to the inputs and in the summary. */
 export const fieldLabels = {
   projectType: 'Rodzaj projektu',
   location: 'Lokalizacja',
-  area: 'Powierzchnia w m²',
+  area: 'Powierzchnia w m²',
   plot: 'Działka lub budynek',
   budget: 'Orientacyjny budżet',
   timeline: 'Planowany początek prac',
@@ -82,7 +82,7 @@ export const fieldLabels = {
   needs: 'Potrzeby funkcjonalne',
   materials: 'Preferowane materiały',
   extra: 'Dodatkowe wymagania',
-  name: 'Imię i nazwisko',
+  name: 'Imię i nazwisko',
   email: 'E-mail',
   phone: 'Telefon',
   consent: 'Przetwarzanie danych',

@@ -61,12 +61,12 @@ export const answersSchema = z.strictObject({
 });
 
 const contactSchema = z.strictObject({
-  name: text(limits.short).min(1, { error: 'Podaj imię i nazwisko' }),
+  name: text(limits.short).min(1, { error: 'Podaj imię i nazwisko' }),
   email: z
     .string()
     .trim()
     .max(254, { error: 'Adres e-mail jest za długi' })
-    .pipe(z.email({ error: 'Podaj adres e-mail w formacie nazwa@domena.pl' })),
+    .pipe(z.email({ error: 'Podaj adres e-mail w formacie nazwa@domena.pl' })),
   phone: z
     .string()
     .trim()

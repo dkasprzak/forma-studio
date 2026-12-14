@@ -20,8 +20,8 @@ export default function StudioPage() {
     <>
       <PageIntro title="Studio">
         <p>
-          Projektujemy domy, wnętrza i niewielkie budynki usługowe w Małopolsce,
-          na Podhalu i Orawie. Zanim narysujemy ściany, budujemy z tektury
+          Projektujemy domy, wnętrza i niewielkie budynki usługowe w Małopolsce,
+          na Podhalu i Orawie. Zanim narysujemy ściany, budujemy z tektury
           działkę.
         </p>
       </PageIntro>
@@ -110,11 +110,11 @@ export default function StudioPage() {
           <p className="type-lead">
             FORMA Studio to marka wymyślona na potrzeby portfolio. Nie ma
             zespołu, siedziby ani klientów, dlatego nie znajdziesz tu nazwisk,
-            nagród i opinii.
+            nagród i opinii.
           </p>
           <p className="mt-6 text-lupek">
-            Sześć realizacji to projekty koncepcyjne. Zdjęcia budynków i
-            pracowni wygenerowano z użyciem AI.
+            Sześć realizacji to projekty koncepcyjne. Zdjęcia budynków
+            i pracowni wygenerowano z użyciem AI.
           </p>
           <Link
             href="/projekty"

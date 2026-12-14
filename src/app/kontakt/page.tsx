@@ -31,7 +31,7 @@ export default function ContactPage() {
               {site.email}
             </a>
             <p className="mt-3 max-w-[52ch] text-lupek">
-              Domena .example jest zarezerwowana dla przykładów i nie odbiera
+              Domena .example jest zarezerwowana dla przykładów i nie odbiera
               poczty.
             </p>
           </dd>
@@ -41,7 +41,7 @@ export default function ContactPage() {
           <dd className="col-span-full lg:col-span-9">
             <p className="type-section">{site.region}</p>
             <p className="mt-3 max-w-[52ch] text-lupek">
-              Pierwsze spotkanie jest zawsze na działce albo w budynku, którego
+              Pierwsze spotkanie jest zawsze na działce albo w budynku, którego
               dotyczy projekt.
             </p>
           </dd>

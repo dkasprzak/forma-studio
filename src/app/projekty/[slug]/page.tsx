@@ -177,8 +177,8 @@ export default async function ProjectPage({ params }: Props) {
         </section>
 
         <p className="shell pt-12 type-note text-lupek lg:pt-20">
-          Projekt koncepcyjny. Budynek nie istnieje, zdjęcia wygenerowano z
-          użyciem AI.
+          Projekt koncepcyjny. Budynek nie istnieje, zdjęcia wygenerowano
+          z użyciem AI.
         </p>
       </article>
 

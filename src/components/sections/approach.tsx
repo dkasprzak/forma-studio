@@ -5,23 +5,23 @@ import { getProject } from '@/data/projects';
 const principles = [
   {
     term: 'Krajobraz',
-    text: 'Najpierw sprawdzamy, skąd budynek widać i co widać z niego. Czasem lepiej obniżyć go o metr, niż poszerzyć okno.',
+    text: 'Najpierw sprawdzamy, skąd budynek widać i co widać z niego. Czasem lepiej obniżyć go o metr, niż poszerzyć okno.',
   },
   {
     term: 'Światło naturalne',
-    text: 'Układ pomieszczeń wynika z pory dnia, o której się z nich korzysta. Kuchnia na wschód, pokój dzienny na popołudnie, jeśli działka na to pozwala.',
+    text: 'Układ pomieszczeń wynika z pory dnia, o której się z nich korzysta. Kuchnia na wschód, pokój dzienny na popołudnie, jeśli działka na to pozwala.',
   },
   {
     term: 'Materiały',
-    text: 'Wybieramy takie, które można naprawić i które dobrze się starzeją: drewno, kamień, beton, wapno. Zwykle trzy w jednym budynku.',
+    text: 'Wybieramy takie, które można naprawić i które dobrze się starzeją: drewno, kamień, beton, wapno. Zwykle trzy w jednym budynku.',
   },
   {
     term: 'Funkcjonalność',
-    text: 'Pytamy o zakupy, rowery, psa i mokre buty. Od tych odpowiedzi zależy więcej niż od stylu elewacji.',
+    text: 'Pytamy o zakupy, rowery, psa i mokre buty. Od tych odpowiedzi zależy więcej niż od stylu elewacji.',
   },
   {
     term: 'Lokalny kontekst',
-    text: 'Stare domy w okolicy mówią, jak radzić sobie ze śniegiem i wiatrem. Uczymy się z nich, ale ich nie udajemy.',
+    text: 'Stare domy w okolicy pokazują, jak radzić sobie ze śniegiem i wiatrem. Korzystamy z tego, ale ich nie udajemy.',
   },
 ];
 

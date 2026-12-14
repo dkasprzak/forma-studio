@@ -13,35 +13,35 @@ type ProjectType = Answers['projectType'];
 
 const typeTopics: Record<ProjectType, readonly string[]> = {
   house: [
-    'Ustawienie domu względem dojazdu, spadku terenu i stron świata.',
-    'Liczba kondygnacji i to, czy potrzebny jest garaż lub piwnica.',
+    'Ustawienie domu względem dojazdu, spadku terenu i stron świata.',
+    'Liczba kondygnacji i to, czy potrzebny jest garaż lub piwnica.',
   ],
   interior: [
-    'Które ściany są nośne, a które można przesunąć.',
-    'Stan instalacji i godziny, w których w budynku wolno prowadzić prace.',
+    'Które ściany są nośne, a które można przesunąć.',
+    'Stan instalacji i godziny, w których w budynku wolno prowadzić prace.',
   ],
   commercial: [
-    'Kto będzie prowadził obiekt i ile osób przebywa w nim jednocześnie.',
-    'Dostawy, parkowanie i dostępność dla osób z niepełnosprawnościami.',
+    'Kto będzie prowadził obiekt i ile osób przebywa w nim jednocześnie.',
+    'Dostawy, parkowanie i dostępność dla osób z niepełnosprawnościami.',
   ],
   conversion: [
-    'Co w istniejącym budynku warto zachować, a co wymaga naprawy.',
-    'Czy zmieni się sposób użytkowania i czy budynek jest pod ochroną konserwatora.',
+    'Co w istniejącym budynku warto zachować, a co wymaga naprawy.',
+    'Czy zmieni się sposób użytkowania i czy budynek jest pod ochroną konserwatora.',
   ],
   other: [
-    'Do czego budynek lub miejsce ma służyć i kto będzie z niego korzystał.',
+    'Do czego budynek lub miejsce ma służyć i kto będzie z niego korzystał.',
     'Jakich uzgodnień może wymagać taka inwestycja.',
   ],
 };
 
 const plotDocuments = [
-  'Numer działki i mapa z zaznaczonymi granicami.',
-  'Wypis z planu miejscowego albo decyzja o warunkach zabudowy.',
+  'Numer działki i mapa z zaznaczonymi granicami.',
+  'Wypis z planu miejscowego albo decyzja o warunkach zabudowy.',
 ];
 
 const buildingDocuments = [
   'Rzuty budynku lub lokalu, nawet odręczne albo archiwalne.',
-  'Zdjęcia obecnego stanu, także instalacji i miejsc do naprawy.',
+  'Zdjęcia obecnego stanu, także instalacji i miejsc do naprawy.',
 ];
 
 const typeDocuments: Record<ProjectType, readonly string[]> = {
@@ -49,7 +49,7 @@ const typeDocuments: Record<ProjectType, readonly string[]> = {
   interior: buildingDocuments,
   commercial: plotDocuments,
   conversion: [...buildingDocuments, 'Numer działki, na której stoi budynek.'],
-  other: ['Zdjęcia miejsca i dokumenty, które już masz.'],
+  other: ['Zdjęcia miejsca i dokumenty, które już masz.'],
 };
 
 function sentence(label: string, value: string) {
@@ -91,11 +91,11 @@ export function createDemoBrief(answers: Answers): InvestorBrief {
   const topics = [
     ...typeTopics[projectType],
     !area &&
-      'Powierzchnia: jakie pomieszczenia są potrzebne i ile mniej więcej mają mieć metrów.',
+      'Powierzchnia: jakie pomieszczenia są potrzebne i ile mniej więcej mają mieć metrów.',
     (!budget || budget === 'unknown') &&
-      'Budżet: jaka kwota jest górną granicą i co ma obejmować.',
-    !timeline && 'Termin: czy jakaś data jest z góry ustalona.',
-    !needs && 'Zwykły dzień użytkowników i pomieszczenia, których potrzebują.',
+      'Budżet: jaka kwota jest górną granicą i co ma obejmować.',
+    !timeline && 'Termin: czy jakaś data jest z góry ustalona.',
+    !needs && 'Zwykły dzień użytkowników i pomieszczenia, których potrzebują.',
     (plot === 'searching' || plot === 'buying') &&
       'Na co zwrócić uwagę przed zakupem działki lub budynku.',
   ].filter((topic) => topic !== false);
@@ -105,18 +105,18 @@ export function createDemoBrief(answers: Answers): InvestorBrief {
     needs:
       needsList.length > 0
         ? needsList
-        : ['W formularzu nie ma jeszcze odpowiedzi o potrzebach.'],
+        : ['W formularzu nie ma jeszcze odpowiedzi na pytania o potrzeby.'],
     topics,
     documents: [
       ...typeDocuments[projectType],
-      'Lista pomieszczeń lub funkcji z podziałem na konieczne i opcjonalne.',
+      'Lista pomieszczeń lub funkcji z podziałem na konieczne i opcjonalne.',
     ],
     nextSteps: [
       plot === 'searching'
         ? 'Wybierz dwie lub trzy działki albo budynki do porównania.'
-        : 'Zbierz dokumenty z listy „Co przygotować”.',
+        : 'Zbierz dokumenty z listy „Co przygotować”.',
       'Uzupełnij pytania, które zostały bez odpowiedzi.',
-      'Umów rozmowę z architektem, najlepiej na miejscu inwestycji.',
+      'Umów rozmowę z architektem, najlepiej na miejscu inwestycji.',
     ],
   };
 }

@@ -1,18 +1,19 @@
 # Stan projektu
 
-Ostatnia aktualizacja: 14.12.2026, etap 4 ukończony, PK4 zaakceptowany.
+Ostatnia aktualizacja: 14.12.2026, etap 5 ukończony.
 
 ## W skrócie
 
-Etapy 1–4 są ukończone. Użytkownik zaakceptował wszystkie punkty kontrolne, **PK1–PK4**. Następny jest etap 5: redakcja tekstów, testy końcowe, Lighthouse i README.
+Wszystkie zadania z `TASKS.md` (etapy 1–5) są ukończone, punkty kontrolne PK1–PK4 zaakceptowane. Strona nie jest wdrożona.
 
 ## Następne zadanie
 
-**Zadanie 5.1: końcowa redakcja wszystkich tekstów** (specyfikacja, punkt 23, skill `miodkuj`).
+Plan nie ma kolejnych zadań. Dalszy krok wybiera użytkownik:
 
-1. Przeczytaj `BRAND_VOICE.md` i punkt 8 specyfikacji. Zbierz teksty z `src/data`, stron w `src/app`, formularza, asystenta (także tryb demo), błędów i metadanych.
-2. Popraw teksty. Testy szukają części z nich po treści, więc przy zmianie zaktualizuj też `tests/`.
-3. Na końcu usuń samotne litery z końców wierszy (A9 w `VISUAL_AUDIT.md`): twarda spacja po „i”, „z”, „o”, „w”, „a”, „u”. Teksty są w `src/data` i bezpośrednio w JSX, sposób trzeba dopiero wybrać.
+1. **Wdrożenie na Vercel** (wymaga zgody). Pierwszy krok: ustalić docelowy adres i ustawić `NEXT_PUBLIC_SITE_URL` przed buildem. Instrukcja jest w `README.md`.
+2. **Próba asystenta z prawdziwym modelem** (P14, wymaga zgody na koszt). Pierwszy krok: użytkownik wpisuje `ANTHROPIC_API_KEY` do `.env.local`.
+
+**Pytanie do użytkownika:** w hero jest „Porozmawiajmy o projekcie”, w zakończeniu strony „Opowiedz nam o inwestycji”. Oba odnośniki prowadzą do formularza. `BRAND_VOICE.md` chce jednej nazwy, specyfikacja podaje obie, więc zostały obie.
 
 ## Ukończone
 
@@ -25,17 +26,14 @@ Etapy 1–4 są ukończone. Użytkownik zaakceptował wszystkie punkty kontrolne
 - `/konsultacja`: formularz w pięciu krokach (`src/components/forms`, `src/lib/consultation`).
 - Asystent inwestora: `POST /api/asystent` (`src/lib/assistant`) i interfejs (`src/components/ai`).
 - `/polityka-prywatnosci` opisuje formularz i asystenta.
-- Audyt wizualny i dwie iteracje poprawek: `VISUAL_AUDIT.md`. Z 14 problemów poprawiono 13, A9 przeszło do 5.1.
+- Audyt wizualny i dwie iteracje poprawek: `VISUAL_AUDIT.md`. Wszystkie 14 problemów jest zamkniętych, A9 w zadaniu 5.1.
 - Menu mobilne z ikoną zamiast napisu (zadanie 4.4).
+- Końcowa redakcja tekstów, twarde spacje po pojedynczych literach, ikona strony (`src/app/icon.svg`), `README.md`.
 - Testy Playwright w `tests/`. `corepack pnpm test` najpierw buduje stronę.
 
 ## W toku
 
-- **5.4:** `.env.example` gotowy, brak README.
-
-## Nie istnieje
-
-`README.md`.
+Nic.
 
 ## Najważniejsze decyzje
 
@@ -54,6 +52,13 @@ Etapy 1–4 są ukończone. Użytkownik zaakceptował wszystkie punkty kontrolne
 - **Poziome zdjęcie w pionowej ramce** liczy `sizes` przez `coverWidth()` (`src/lib/cover-sizes.ts`). Bez tego jest nieostre.
 - **Zrzuty:** strony robi `scripts/screenshots.mjs`, a kroki formularza, menu, galerię, 404 i pomiar celów dotykowych `scripts/screenshots-states.mjs` (te same zmienne, argumenty: etykieta i szerokości). Pierwszy skrypt robi próbny zrzut całej strony, bo bez niego pierwsze zdjęcie bywa puste. To wada zrzutu, nie strony.
 
+### Teksty i krój
+
+- **Twarde spacje są zapisane w plikach źródłowych.** Po każdej zmianie tekstów uruchom `node scripts/keep-short-words.mjs`, potem Prettier. Brak twardej spacji wykrywają testy (`expectNoLooseShortWords`).
+- **W testach wyrażenia regularne rozróżniają twardą spację**, zwykłe napisy nie. W regexach po pojedynczej literze używaj `\s`.
+- **Pliki kroju są zmienione:** w oryginale twarda spacja miała 500 jednostek, zwykła 333. Teraz U+00A0 używa znaku zwykłej spacji, a nazwa wewnętrzna to `FormaKurier`. Nie podmieniaj ich na oryginalne.
+- **„Ty” i „twój” małą literą**, zgodnie z `BRAND_VOICE.md`.
+
 ### Formularz i asystent
 
 - **Znaczniki:** okrągłe przy jednej odpowiedzi, kwadratowe przy wielu.
@@ -66,29 +71,29 @@ Etapy 1–4 są ukończone. Użytkownik zaakceptował wszystkie punkty kontrolne
 - Odpowiedzi są w `sessionStorage`, dane kontaktowe tylko w pamięci karty. Po odświeżeniu formularz wraca najdalej do kroku 4. Formularz niczego nie wysyła i mówi o tym.
 - Błędy pól pojawiają się po „Dalej” i znikają podczas poprawiania. Na podsumowanie wchodzi się tylko przez walidację wszystkich kroków.
 - Asystent: bez klucza działa tryb `demo` według stałych reguł. Z kluczem `claude-opus-5-5`, `effort: low`, `max_tokens` 4000, bez ponawiania, limit czasu 50 s. Po odmowie modelu API ponawia zapytanie na modelu zastępczym (`fallbacks: 'default'`).
-- Limity: 5 zapytań na 10 minut z adresu IP i `ASSISTANT_DAILY_LIMIT` (domyślnie 50) wywołań modelu dziennie, potem tryb demo. Są w pamięci, osobno dla każdej instancji serwera. Zapisz to w README jako ograniczenie.
+- Limity: 5 zapytań na 10 minut z adresu IP i `ASSISTANT_DAILY_LIMIT` (domyślnie 50) wywołań modelu dziennie, potem tryb demo. Są w pamięci, osobno dla każdej instancji serwera. README wymienia to jako ograniczenie.
 - Prompt injection: odpowiedzi idą jako JSON oznaczony jako dane, ze znakiem `<` zamienionym na kod. E-maile i telefony są usuwane z opisów, wynik jest zwykłym tekstem.
 - Testy uruchamiają dwie kopie strony: bez klucza i z lokalną atrapą API (`tests/fake-claude-api.mjs`). Nadpisują zmienne `ANTHROPIC_*`, więc nie użyją prawdziwego klucza.
 
 ## Wyniki testów (14.12.2026)
 
-| Sprawdzenie                                    | Wynik                                                                                                                                              |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ESLint, typecheck, Prettier, build produkcyjny | Przechodzą                                                                                                                                         |
-| Testy Playwright                               | 52 przeszły, 19 pominiętych celowo (dotyczą tylko komputera albo tylko telefonu)                                                                   |
-| 14 adresów na 6 szerokościach                  | W testach: kod 200, bez poziomego przewijania i błędów konsoli                                                                                     |
-| Cele dotykowe (odnośniki i przyciski)          | Min. 48 px na 10 adresach i 6 szerokościach. Otwarte menu zmierzone osobno na 320–767 px. Pomiar nie obejmuje galerii i dalszych kroków formularza |
-| Ostrość zdjęć po poprawkach                    | Zmierzona na `/`, `/oferta` i `/studio`. Powiększane są tylko duże zdjęcia otwierające na ekranach 2x i 3x (do 1,42 raza)                          |
-| Zrzuty                                         | 390 i 1440 px obejrzane dokładnie, 375, 768, 1024 i 1920 px wybiórczo                                                                              |
-| Nagłówek i menu po zmianie ikony               | Obejrzane na 320, 375, 390, 768, 1024, 1440 i 1920 px, bez przewijania w bok także na 320 px                                                       |
-| Detektor Impeccable                            | Bez uwag                                                                                                                                           |
-| Asystent z prawdziwym modelem                  | Nie wykonano: wymaga klucza i zgody na koszt. Sprawdzony tylko tryb demo i atrapa API                                                              |
-| Strona błędu i przycisk „Wczytaj ponownie”     | Nie wykonano                                                                                                                                       |
-| Lighthouse                                     | Nie wykonano, zadanie 5.3                                                                                                                          |
+| Sprawdzenie                                               | Wynik                                                                                                                                                                                           |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESLint, typecheck, Prettier, build produkcyjny            | Przechodzą                                                                                                                                                                                      |
+| Testy Playwright                                          | 54 przeszły, 19 pominiętych celowo (dotyczą tylko komputera albo tylko telefonu)                                                                                                                |
+| 14 adresów na 6 szerokościach                             | W testach: kod 200, bez poziomego przewijania i błędów konsoli                                                                                                                                  |
+| Cele dotykowe (odnośniki i przyciski)                     | Min. 48 px na 10 adresach i 6 szerokościach. Otwarte menu zmierzone osobno na 320–767 px. Pomiar nie obejmuje galerii i dalszych kroków formularza                                              |
+| Ostrość zdjęć po poprawkach                               | Zmierzona na `/`, `/oferta` i `/studio`. Powiększane są tylko duże zdjęcia otwierające na ekranach 2x i 3x (do 1,42 raza)                                                                       |
+| Zrzuty po redakcji                                        | Strona główna, `/studio`, `/oferta`, `/proces`, `/konsultacja`, „Apartament 07” na 6 szerokościach, w większości pomniejszone. Kroki formularza na 390 px. `artifacts/screenshots/etap5-teksty` |
+| Nagłówek i menu po zmianie ikony                          | Obejrzane na 320, 375, 390, 768, 1024, 1440 i 1920 px, bez przewijania w bok także na 320 px                                                                                                    |
+| Detektor Impeccable                                       | Bez uwag w etapie 4, w etapie 5 nie powtarzano                                                                                                                                                  |
+| Asystent z prawdziwym modelem                             | Nie wykonano: wymaga klucza i zgody na koszt. Sprawdzony tylko tryb demo i atrapa API                                                                                                           |
+| Strona błędu i przycisk „Wczytaj ponownie”                | Nie wykonano                                                                                                                                                                                    |
+| Lighthouse 13.8, 9 podstron, lokalnie, po jednym pomiarze | Telefon: wydajność 95–100, reszta 100. Komputer: 100 wszędzie                                                                                                                                   |
+| Wdrożenie na Vercel                                       | Nie wykonano                                                                                                                                                                                    |
 
 ## Znane problemy
 
-- **A9:** pojedyncze litery zostają na końcach wierszy. Do zrobienia w 5.1.
 - **Duże zdjęcia otwierające** są lekko nieostre na telefonach i tabletach o wysokiej rozdzielczości. Pliki mają ok. 2048 px, nowe wymagają płatnego generowania i zgody.
 - **P13:** filtr telefonów usuwa z opisów też inne ciągi 9–15 cyfr. Świadomy kompromis.
 - **P14:** jakość tekstów prawdziwego modelu jest nieznana. Próba wymaga klucza w `.env.local` i zgody użytkownika, koszt to najwyżej ok. 10 centów za wywołanie.

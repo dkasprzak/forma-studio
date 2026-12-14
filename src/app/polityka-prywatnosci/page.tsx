@@ -14,8 +14,8 @@ export default function PrivacyPage() {
     <>
       <PageIntro title="Polityka prywatności">
         <p>
-          Danych kontaktowych z formularza nigdzie nie wysyłamy. Opis inwestycji
-          wysyłasz tylko wtedy, gdy poprosisz asystenta o brief.
+          Danych kontaktowych z formularza nigdzie nie wysyłamy. Opis inwestycji
+          wysyłasz tylko wtedy, gdy poprosisz asystenta o brief.
         </p>
       </PageIntro>
       <div className="shell pb-24 lg:pb-44">

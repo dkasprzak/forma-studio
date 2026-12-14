@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   contact,
+  expectNoLooseShortWords,
   fillAnswers,
   fillContact,
   fillForm,
@@ -38,6 +39,7 @@ test('demo mode is labelled and uses the answers', async ({ page }) => {
     page.getByRole('heading', { name: 'Wstępny brief' }),
   ).toBeFocused();
   await expect(page.getByText(/Lokalizacja: Kościelisko\./)).toBeVisible();
+  await expectNoLooseShortWords(page);
 });
 
 test('assistant works without contact details and closes on edit', async ({
@@ -79,7 +81,9 @@ test('loading, failure and retry are shown', async ({ page }) => {
   await page.getByRole('button', { name: 'Przygotuj brief' }).click();
   await expect(page.getByText(/^Przygotowuję brief/)).toBeVisible();
   release();
-  await expect(page.getByText(/^Nie ma połączenia z asystentem/)).toBeVisible();
+  await expect(
+    page.getByText(/^Nie ma połączenia z\sasystentem/),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Spróbuj ponownie' }).click();
   await expect(page.getByText(/^Tryb demonstracyjny\./)).toBeVisible();
 });

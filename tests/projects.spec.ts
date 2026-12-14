@@ -34,7 +34,7 @@ test('gallery works from the keyboard and returns focus', async ({ page }) => {
   await page.keyboard.press('Enter');
   const viewer = page.getByRole('dialog', { name: 'Galeria zdjęć' });
   await expect(viewer).toBeVisible();
-  const counter = viewer.getByText(/^\d+ z \d+$/);
+  const counter = viewer.getByText(/^\d+ z\s\d+$/);
   const before = await counter.textContent();
   await page.keyboard.press('ArrowRight');
   await expect(counter).not.toHaveText(before ?? '');

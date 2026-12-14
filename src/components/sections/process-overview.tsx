@@ -12,14 +12,14 @@ export function ProcessOverview() {
               Od pierwszej wizyty na działce do odbioru
             </h2>
             <p className="mt-6 max-w-[40ch] text-lupek">
-              Pięć etapów. Po każdym dostajesz gotowy dokument i możesz
+              Pięć etapów. Po każdym dostajesz gotowy dokument i możesz
               zdecydować, czy idziemy dalej.
             </p>
             <Link
               href="/proces"
               className="mt-5 inline-block py-3 font-medium link-line"
             >
-              Przebieg współpracy krok po kroku
+              Zobacz cały proces
             </Link>
           </div>
         </div>

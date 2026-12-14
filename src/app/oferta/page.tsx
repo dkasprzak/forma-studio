@@ -19,7 +19,7 @@ export default function OfferPage() {
     <>
       <PageIntro title="Oferta">
         <p>
-          Przy każdej usłudze piszemy, co wchodzi w jej zakres i co masz w ręku,
+          Przy każdej usłudze piszemy, co wchodzi w jej zakres i co masz w ręku,
           kiedy kończymy.
         </p>
       </PageIntro>

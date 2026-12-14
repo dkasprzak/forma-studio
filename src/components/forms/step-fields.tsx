@@ -80,7 +80,7 @@ function PreferenceFields() {
       <TextField
         name="users"
         label={fieldLabels.users}
-        hint="Domownicy albo osoby, które będą w budynku jednocześnie."
+        hint="Domownicy albo osoby, które będą w budynku jednocześnie."
         inputMode="numeric"
       />
       <TextField
@@ -110,7 +110,7 @@ function ContactFields() {
   return (
     <>
       <p className="text-lupek">
-        To wersja demonstracyjna i nikt nie odpisze, więc możesz wpisać zmyślone
+        To wersja demonstracyjna i nikt nie odpisze, więc możesz wpisać zmyślone
         dane.
       </p>
       <TextField
@@ -135,8 +135,8 @@ function ContactFields() {
         />
       </div>
       <ConsentField name="consent">
-        Wiem, że dane kontaktowe zostają w tej karcie przeglądarki i znikną po
-        jej odświeżeniu. Szczegóły są w{' '}
+        Wiem, że dane kontaktowe zostają w tej karcie przeglądarki i znikną po
+        jej odświeżeniu. Szczegóły są w{'\u00a0'}
         <Link
           href="/polityka-prywatnosci"
           target="_blank"

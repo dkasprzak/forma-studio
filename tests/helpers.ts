@@ -65,3 +65,25 @@ export async function fillForm(page: Page, needs?: string) {
   await fillAnswers(page, needs);
   await fillContact(page);
 }
+
+/**
+ * One-letter words must be followed by a no-break space. If this fails, run
+ * node scripts/keep-short-words.mjs.
+ */
+export async function expectNoLooseShortWords(page: Page) {
+  const loose = await page.evaluate(() => {
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+    );
+    const found: string[] = [];
+    while (walker.nextNode()) {
+      const { textContent, parentElement } = walker.currentNode;
+      if (parentElement?.closest('script, style, noscript')) continue;
+      const match = /(?:^|[\s„(])[aiouwz][ \n].{0,20}/i.exec(textContent ?? '');
+      if (match) found.push(match[0]);
+    }
+    return found;
+  });
+  expect(loose).toEqual([]);
+}

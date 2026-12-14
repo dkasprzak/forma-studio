@@ -24,12 +24,12 @@ const lists = [
 ] as const;
 
 const modeNotes = {
-  demo: 'Tryb demonstracyjny. Ten tekst powstał z Twoich odpowiedzi według stałych reguł, bez udziału modelu AI.',
-  ai: 'Ten tekst napisał model AI na podstawie Twoich odpowiedzi. Może zawierać błędy.',
+  demo: 'Tryb demonstracyjny. Ten tekst powstał z twoich odpowiedzi według stałych reguł, bez udziału modelu AI.',
+  ai: 'Ten tekst napisał model AI na podstawie twoich odpowiedzi. Może zawierać błędy.',
 } as const;
 
 const connectionError =
-  'Nie ma połączenia z asystentem. Sprawdź internet i spróbuj ponownie.';
+  'Nie ma połączenia z asystentem. Sprawdź połączenie z internetem i spróbuj ponownie.';
 
 function briefText({ mode, result }: AssistantResponse): string {
   const sections = lists.map(({ key, title }) =>
@@ -92,8 +92,8 @@ export function InvestorAssistant({
         <>
           <div className="grid max-w-[60ch] gap-5">
             <p>
-              Z odpowiedzi z trzech pierwszych kroków przygotuje krótki brief,
-              listę tematów do rozmowy i dokumentów do zebrania. Nie potrzebuje
+              Asystent przygotuje z trzech pierwszych kroków krótki brief oraz
+              listy tematów do rozmowy i dokumentów do zebrania. Nie potrzebuje
               danych kontaktowych. Możesz go pominąć.
             </p>
             <p className="text-lupek">
@@ -167,8 +167,8 @@ function Result({ response, headingRef }: ResultProps) {
         ))}
       </div>
       <p className="my-8 max-w-[60ch] text-lupek">
-        Pytania o przepisy, konstrukcję i koszty omów z architektem,
-        konstruktorem i urzędem.
+        Pytania o przepisy, konstrukcję i koszty omów z architektem,
+        konstruktorem i urzędem.
       </p>
       <CopyButton getText={() => briefText(response)}>Skopiuj brief</CopyButton>
     </div>

@@ -77,6 +77,6 @@ Zrzuty: `artifacts/screenshots/iteracja-2`, porównane z `iteracja-1`.
 | A12 | Numer etapu w wierszu tytułu na telefonie                                                  | Strona krótsza, nagłówek czyta się razem z numerem |
 | A13 | Węższy akapit przekroju od 1024 do 1439 px                                                 | Podpis nie styka się z tekstem                     |
 
-**Przeniesione:** A9 (samotne litery na końcach wierszy) do zadania 5.1, bo tam powstaną ostateczne teksty.
+**Przeniesione:** A9 (samotne litery na końcach wierszy) do zadania 5.1 i tam zamknięte (14.12.2026): twarde spacje wstawia `scripts/keep-short-words.mjs`, pilnują ich testy.
 
 **Sprawdzenia po iteracji 2:** ESLint, typecheck i build przechodzą. Playwright: 51 testów zaliczonych, 18 celowo pominiętych. Detektor Impeccable: brak uwag. Strony błędu (`error.tsx`) nie wywołano na żywo.

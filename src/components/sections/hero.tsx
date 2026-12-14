@@ -41,14 +41,14 @@ export function Hero() {
       <div className="relative shell grid-forma gap-y-10 pt-8 md:-mt-[5svh] lg:-mt-[11svh] lg:pt-0">
         <div className="col-span-full flex flex-col items-start gap-7 md:col-span-4 md:col-start-3 lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <p className="type-lead">
-            Projektujemy domy, wnętrza i budynki usługowe. Zaczynamy od działki:
-            jej spadku, światła, sąsiedztwa i tego, jak chcesz na niej mieszkać
+            Projektujemy domy, wnętrza i budynki usługowe. Zaczynamy od działki:
+            jej spadku, światła, sąsiedztwa i tego, jak chcesz na niej mieszkać
             lub pracować.
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <ButtonLink href="/projekty">Zobacz projekty</ButtonLink>
             <Link href="/konsultacja" className="py-3 font-medium link-line">
-              Porozmawiajmy o projekcie
+              Porozmawiajmy o projekcie
             </Link>
           </div>
         </div>

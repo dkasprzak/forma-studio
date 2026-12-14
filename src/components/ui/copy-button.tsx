@@ -18,7 +18,7 @@ export function CopyButton({ getText, children }: CopyButtonProps) {
       setMessage('Skopiowano do schowka.');
     } catch {
       setMessage(
-        'Przeglądarka zablokowała schowek. Zaznacz tekst na stronie i skopiuj go ręcznie.',
+        'Przeglądarka zablokowała schowek. Zaznacz tekst na stronie i skopiuj go ręcznie.',
       );
     }
   };

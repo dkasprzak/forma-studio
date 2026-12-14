@@ -85,7 +85,7 @@ export function MobileMenu() {
               onClick={close}
               className="py-3 link-line"
             >
-              Opowiedz nam o inwestycji
+              Opowiedz nam o inwestycji
             </Link>
             <a href={`mailto:${site.email}`} className="py-3 text-porost">
               {site.email}

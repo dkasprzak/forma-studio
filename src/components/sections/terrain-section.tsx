@@ -78,9 +78,8 @@ export function TerrainSection() {
           Od 212 do 968 metrów nad poziomem morza
         </h2>
         <p className="mt-6 max-w-[44ch] type-body text-lupek lg:max-w-[36ch] xl:max-w-[44ch]">
-          Sześć projektów na jednym przekroju, od Krakowa po Podhale. Inna jest
-          na nich ilość śniegu, siła wiatru, kąt dachu i materiał, który był pod
-          ręką.
+          Sześć projektów na jednym przekroju, od Krakowa po Podhale. Różnią je
+          ilość śniegu, siła wiatru, kąt dachu i materiał, który był pod ręką.
         </p>
       </div>
 

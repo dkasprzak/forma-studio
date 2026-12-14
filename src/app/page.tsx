@@ -8,7 +8,7 @@ import { TerrainSection } from '@/components/sections/terrain-section';
 import { services } from '@/data/services';
 import { pageMetadata } from '@/lib/metadata';
 
-const title = 'FORMA Studio. Architektura i wnętrza w Małopolsce';
+const title = 'FORMA Studio. Architektura i wnętrza w Małopolsce';
 
 export const metadata = {
   ...pageMetadata({

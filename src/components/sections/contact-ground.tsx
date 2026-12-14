@@ -22,12 +22,12 @@ export function ContactGround() {
           </h2>
           <div className="col-span-full md:col-span-4 lg:col-span-4">
             <p className="mb-8 max-w-[42ch] text-porost">
-              Na początek wystarczy kilka odpowiedzi o działce, powierzchni i
-              terminie. Jeśli czegoś jeszcze nie wiesz, zostaw puste pole.
-              Asystent inwestora ułoży z odpowiedzi brief na pierwsze spotkanie.
+              Na początek wystarczy kilka informacji o działce, powierzchni
+              i terminie. Jeśli czegoś jeszcze nie wiesz, zostaw puste pole.
+              Asystent inwestora ułoży z nich brief na pierwsze spotkanie.
             </p>
             <ButtonLink href="/konsultacja" tone="mist">
-              Opowiedz nam o inwestycji
+              Opowiedz nam o inwestycji
             </ButtonLink>
           </div>
         </div>

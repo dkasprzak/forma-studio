@@ -7,7 +7,7 @@ export const site = {
   email: 'pracownia@forma-studio.example',
   region: 'Małopolska, Podhale, Orawa',
   conceptNote:
-    'FORMA Studio to projekt koncepcyjny przygotowany do portfolio. Pracownia, realizacje i dane kontaktowe są fikcyjne, a fotografie wygenerowano z użyciem AI.',
+    'FORMA Studio to projekt koncepcyjny przygotowany do portfolio. Pracownia, realizacje i dane kontaktowe są fikcyjne, a fotografie wygenerowano z użyciem AI.',
 } as const;
 
 export const navigation = [

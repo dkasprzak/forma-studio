@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   if (Number(request.headers.get('content-length')) > maxBodyLength) {
     return fail(
       413,
-      'Odpowiedzi są za długie. Skróć opisy i spróbuj ponownie.',
+      'Odpowiedzi są za długie. Skróć opisy i spróbuj ponownie.',
     );
   }
 
@@ -52,14 +52,14 @@ export async function POST(request: Request) {
   if (text.length > maxBodyLength) {
     return fail(
       413,
-      'Odpowiedzi są za długie. Skróć opisy i spróbuj ponownie.',
+      'Odpowiedzi są za długie. Skróć opisy i spróbuj ponownie.',
     );
   }
   const parsed = answersSchema.safeParse(parseJson(text));
   if (!parsed.success) {
     return fail(
       400,
-      'Asystent nie może odczytać odpowiedzi. Sprawdź formularz i spróbuj ponownie.',
+      'Asystent nie może odczytać odpowiedzi. Sprawdź formularz i spróbuj ponownie.',
     );
   }
 
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     console.error('Assistant request failed:', describeError(error));
     return fail(
       502,
-      'Asystent nie przygotował odpowiedzi. Spróbuj ponownie za chwilę. Twoje odpowiedzi w formularzu zostały.',
+      'Asystent nie przygotował odpowiedzi. Spróbuj ponownie za chwilę. Twoje odpowiedzi w formularzu zostały.',
     );
   }
 }

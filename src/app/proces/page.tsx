@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Proces projektowy w pięciu etapach',
   description:
-    'Od wizyty na działce do nadzoru na budowie. Przy każdym etapie: co robimy, czego potrzebujemy od Ciebie i jaki dokument dostajesz.',
+    'Od wizyty na działce do nadzoru na budowie. Przy każdym etapie: co robimy, czego potrzebujemy od ciebie i jaki dokument dostajesz.',
   path: '/proces',
 });
 
@@ -20,7 +20,7 @@ export default function ProcessPage() {
       <PageIntro title="Proces">
         <p>
           Pięć etapów, każdy zakończony dokumentem. Przy każdym piszemy, co
-          robimy i czego potrzebujemy od Ciebie.
+          robimy i czego potrzebujemy od ciebie.
         </p>
       </PageIntro>
 
@@ -54,7 +54,7 @@ export default function ProcessPage() {
             </div>
             <dl className="col-span-full grid content-start gap-6 md:col-span-5 md:col-start-2 md:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:pt-2">
               <div>
-                <dt className="font-medium">Od Ciebie</dt>
+                <dt className="font-medium">Od ciebie</dt>
                 <dd className="mt-1 text-lupek">{stage.fromInvestor}</dd>
               </div>
               <div>
@@ -89,7 +89,7 @@ export default function ProcessPage() {
                 na tym, co już powstało.
               </p>
               <p>
-                Dokumenty z zamkniętych etapów zostają u Ciebie. Możesz do nich
+                Dokumenty z zamkniętych etapów zostają u ciebie. Możesz do nich
                 wrócić za rok.
               </p>
             </div>

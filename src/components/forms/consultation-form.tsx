@@ -276,7 +276,7 @@ function AssistantRow({ isOpen, headingRef, getAnswers }: AssistantRowProps) {
           <InvestorAssistant getAnswers={getAnswers} />
         ) : (
           <p className="text-lupek lg:py-2">
-            Po trzech krokach ułoży z odpowiedzi brief. Nie potrzebuje do tego
+            Po trzech krokach ułoży z odpowiedzi brief. Nie potrzebuje do tego
             danych kontaktowych.
           </p>
         )}
@@ -289,7 +289,7 @@ function Progress({ step }: { step: number }) {
   return (
     <div className="mt-4 max-w-56 lg:ml-10">
       <p className="tabular text-lupek">
-        Krok {step + 1} z {consultationSteps.length}
+        Krok {step + 1} z {consultationSteps.length}
       </p>
       <div aria-hidden="true" className="mt-2 flex gap-1">
         {consultationSteps.map(({ name }, index) => (
@@ -346,7 +346,7 @@ function FilledStep({ rows, detailed, stepName, onEdit }: FilledStepProps) {
         <p className="py-2">
           {rows.length === 1 && first
             ? first.value || emptyAnswer
-            : `Odpowiedzi: ${answered} z ${rows.length}`}
+            : `Odpowiedzi: ${answered} z ${rows.length}`}
         </p>
       )}
       <button
@@ -389,7 +389,7 @@ function Summary({ getValues, onStartOver }: SummaryProps) {
           formularz kończy się tutaj.
         </p>
         <p>
-          Podsumowanie możesz skopiować i wykorzystać w rozmowie z prawdziwą
+          Podsumowanie możesz skopiować i wykorzystać w rozmowie z prawdziwą
           pracownią.
         </p>
       </div>
@@ -415,7 +415,7 @@ function Summary({ getValues, onStartOver }: SummaryProps) {
           className="border-t border-linia pt-6"
         >
           <p id="clear-question">
-            Usuniemy wszystkie odpowiedzi i dane kontaktowe. Nie da się ich
+            Usuniemy wszystkie odpowiedzi i dane kontaktowe. Nie da się ich
             odzyskać.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">

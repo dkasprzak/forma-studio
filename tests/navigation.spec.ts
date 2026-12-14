@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectNoLooseShortWords } from './helpers';
 
 const paths = [
   '/',
@@ -41,6 +42,7 @@ for (const path of paths) {
       );
       expect(overflow, `overflow at ${width}px`).toBeLessThanOrEqual(0);
     }
+    await expectNoLooseShortWords(page);
     expect(errors).toEqual([]);
   });
 }
@@ -142,4 +144,17 @@ test('first Tab reaches the skip link', async ({ page, isMobile }) => {
   await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('no-break space is as wide as a normal space', async ({ page }) => {
+  await page.goto('/');
+  const [normal, noBreak] = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const context = document.createElement('canvas').getContext('2d');
+    if (!context) return [0, 1];
+    const { fontFamily } = getComputedStyle(document.body);
+    context.font = `100px ${fontFamily}`;
+    return ['i i', 'i\u00a0i'].map((text) => context.measureText(text).width);
+  });
+  expect(noBreak).toBe(normal);
 });

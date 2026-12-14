@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   contact,
+  expectNoLooseShortWords,
   fillContact,
   fillForm,
   fillInvestment,
@@ -64,16 +65,19 @@ test('each step validates its own fields and focuses the first error', async ({
   await page.getByLabel('Telefon (opcjonalnie)').fill('123');
   await next(page);
   await expect(page.getByText('Podaj imię i nazwisko')).toBeVisible();
-  await expect(page.getByText(/w formacie nazwa@domena.pl/)).toBeVisible();
+  await expect(page.getByText(/w\sformacie nazwa@domena.pl/)).toBeVisible();
   await expect(page.getByText(/co najmniej 9 cyfr/)).toBeVisible();
   await expect(page.getByText(/^Zaznacz, żeby przejść/)).toBeVisible();
   await expect(page.getByLabel('Imię i nazwisko')).toBeFocused();
+  await expectNoLooseShortWords(page);
 });
 
 test('optional questions can stay empty', async ({ page }) => {
   await page.goto('/konsultacja');
   await fillProjectType(page);
+  await expectNoLooseShortWords(page);
   await next(page);
+  await expectNoLooseShortWords(page);
   await next(page);
   await fillContact(page);
   await expect(page.getByText('Bez odpowiedzi')).toHaveCount(10);
